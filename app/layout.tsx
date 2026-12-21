@@ -13,7 +13,7 @@ import { Chrome } from "@/components/chrome/chrome";
 const hand = localFont({ src: "./fonts/caveat-700-subset.woff2", weight: "700", variable: "--font-hand", display: "swap", fallback: ["Comic Sans MS", "cursive"] });
 
 const description =
-  "AI engineer from Bogotá with 6+ years writing software. I build LLM systems end to end, agents, tool calling, MCP, RAG and structured outputs on Python/FastAPI, AWS and OCI, and I measure all of it.";
+  "AI engineer from Bogotá with 7 years writing software. I build LLM systems end to end, agents, tool calling, MCP, RAG and structured outputs on Python/FastAPI, AWS and OCI, and I measure all of it.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),

@@ -567,15 +567,7 @@ img {
   mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
 
-/* ---------- Method wire with comets (AlphacaHub pipeline) ---------- */
-@keyframes comet {
-  from {
-    left: -14%;
-  }
-  to {
-    left: 100%;
-  }
-}
+/* ---------- Scroll cue comet ---------- */
 @keyframes comet-v {
   from {
     top: -40%;
@@ -583,28 +575,6 @@ img {
   to {
     top: 100%;
   }
-}
-.wire {
-  position: absolute;
-  height: 1px;
-  background: var(--line);
-  overflow: hidden;
-  pointer-events: none;
-}
-.wire > i {
-  position: absolute;
-  top: 0;
-  left: -14%;
-  width: 14%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--fg));
-  animation: comet 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
-.wire > i:nth-child(2) {
-  animation-delay: 1.2s;
-}
-.wire > i:nth-child(3) {
-  animation-delay: 2.4s;
 }
 /* ---------- Cursor ---------- */
 .cursor {
@@ -710,7 +680,6 @@ img {
     filter: none !important;
   }
   .intro,
-  .wire > i,
   .cursor {
     display: none;
   }

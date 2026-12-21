@@ -16,7 +16,7 @@ export function Experience() {
               Experience · 2020 – now
             </p>
             <h2 id="experience-title" className="h2 mt-5">
-              <Split text="Six years of" /> <Split text="shipping stuff." className="hand" base={160} />
+              <Split text="Seven years of" /> <Split text="shipping stuff." className="hand" base={160} />
             </h2>
           </div>
           <p className="lede max-w-[40ch]" data-reveal style={{ ["--d" as string]: 120 }}>

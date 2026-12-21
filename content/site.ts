@@ -27,7 +27,7 @@ export const profile = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/andres-felipe-garcia-pedreros/" },
   ],
   stats: [
-    { value: 6, suffix: "+", label: "Years writing software" },
+    { value: 7, suffix: "", label: "Years writing software" },
     { value: 3, suffix: "", label: "LLM providers I run in prod" },
     { value: 50, suffix: "+", label: "Markets my pipeline refreshes weekly" },
     { value: 8, suffix: "", label: "Certs this year (yes, eight)" },
@@ -93,13 +93,6 @@ export const projects: Project[] = [
 
 /** What every case study documents. Shown on slots that are still in preparation. */
 export const caseStudyOutline = ["The problem", "How it's built", "How I tested it", "Results, cost, latency", "What broke & what I learned"];
-
-export const method = [
-  { k: "01", title: "Pick the number first", body: "Before I write a single prompt we agree on what good looks like. Did the task get done, is the answer grounded, what does a run cost, how slow is p95." },
-  { k: "02", title: "Don't let it ramble", body: "Structured outputs with a schema instead of free text. That way every step an agent takes can be checked by code, not by me squinting at it." },
-  { k: "03", title: "Test on data it hasn't seen", body: "Offline eval sets, held-out data and LLM-as-a-judge when it's reliable enough. Same habit I picked up backtesting trading strategies." },
-  { k: "04", title: "Ship it, then watch it", body: "FastAPI services with CI/CD, retries and error handling. After launch I keep watching drift, spend and the weird ways it fails." },
-];
 
 export type Job = { company: string; role: string; period: string; place: string; points: string[]; tags: string[] };
 
@@ -205,7 +198,6 @@ export const archive: ArchiveItem[] = [
 
 export const nav = [
   { id: "work", label: "Work" },
-  { id: "method", label: "Method" },
   { id: "experience", label: "Experience" },
   { id: "archive", label: "Archive" },
   { id: "contact", label: "Contact" },

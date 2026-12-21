@@ -11,7 +11,7 @@ A monochrome, WebGL-driven portfolio for AI engineering work. Built with Next.js
 
 - **Hero, "latent core":** a faceted glass crystal (physical transmission with dispersion) refracts a simplex-noise point sphere, with orbiting token lanes and a rolling particle field. The only colour on the site comes from light dispersing through the glass.
 - **Selected work, one particle system with three forms:** scroll morphs 16k GPU particles between an **agent graph** (request pulses travel along the edges), an **embedding manifold** (clusters and a query beam into top‑k) and an **eval board** (wireframe score bars with a pass threshold). Each form holds while its project is read. Labels are projected from 3D into crisp HTML.
-- **Motion language from AlphacaHub:** heavy‑settle easing, blur‑to‑sharp word reveals, scramble eyebrows, count‑up figures, cursor spotlight, 3D tilt, magnetic buttons, comet wires, sheen sweeps.
+- **Motion language from AlphacaHub:** heavy‑settle easing, blur‑to‑sharp word reveals, scramble eyebrows, count‑up figures, cursor spotlight, 3D tilt, magnetic buttons, sheen sweeps.
 - **Black ↔ white:** the theme toggle flips the palette with a circular View Transition. The archive is an inverted zone that opens with a scroll‑linked clip‑path.
 - **Archive:** the 2020–2025 full‑stack projects are kept as a secondary chapter. It is a draggable rail; hovering a screenshot spreads colour out from the cursor, drifts the image with it, sweeps a shine and reveals an "Open live" button.
 - **Voice:** the copy is first person and deliberately loose (a few slips are on purpose). Accent words use a handwritten face (Caveat) with a marker underline instead of an italic serif.

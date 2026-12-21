@@ -45,7 +45,7 @@ describe("site content", () => {
   });
 
   it("has nav targets, skills and https socials", () => {
-    expect(nav.map((n) => n.id)).toEqual(["work", "method", "experience", "archive", "contact"]);
+    expect(nav.map((n) => n.id)).toEqual(["work", "experience", "archive", "contact"]);
     expect(skills.every((g) => g.items.length > 0)).toBe(true);
     profile.socials.forEach((s) => expect(s.href).toMatch(/^https:\/\//));
   });
