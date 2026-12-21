@@ -8,6 +8,8 @@ import { Arrow } from "@/components/fx/arrow";
 import { LocalTime } from "@/components/fx/local-time";
 import { cn } from "@/lib/utils";
 
+const mailto = `mailto:${profile.email}?subject=${encodeURIComponent("Hi Andrés")}`;
+
 type State = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
 
 export function Contact() {
@@ -42,13 +44,14 @@ export function Contact() {
     setErrors({});
     setState({ kind: "sending" });
     try {
-      const res = await fetch("/api/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(parsed.data) });
-      const json = (await res.json().catch(() => ({}))) as { error?: string };
-      if (!res.ok) throw new Error(json.error || "Something went wrong.");
+      const res = await fetch("/api/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(parsed.data), signal: AbortSignal.timeout(15000) });
+      const json = (await res.json().catch(() => ({}))) as { error?: string; success?: boolean };
+      if (!res.ok || !json.success) throw new Error(json.error || "Hmm, that didn’t go through.");
       setState({ kind: "sent" });
       form.reset();
     } catch (err) {
-      setState({ kind: "error", message: err instanceof Error ? err.message : "Something went wrong." });
+      const timeout = err instanceof DOMException && (err.name === "TimeoutError" || err.name === "AbortError");
+      setState({ kind: "error", message: timeout ? "That took too long, the server might be napping." : err instanceof Error ? err.message : "Hmm, that didn’t go through." });
     }
   };
 
@@ -59,17 +62,35 @@ export function Contact() {
           Contact
         </p>
         <h2 id="contact-title" className="display mt-6 text-[clamp(3rem,10vw,10rem)]">
-          <MaskLines lines={["Let’s build", <span key="b" className="serif font-normal">something measurable.</span>]} />
+          <MaskLines lines={["Let’s build", <span key="b" className="hand">something together.</span>]} />
         </h2>
 
-        <div className="mt-16 grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20">
-          <div data-reveal className="flex flex-col gap-8">
-            <p className="lede max-w-[44ch]">
-              Hiring for an AI engineering role, or need an LLM system built and shipped? Tell me about it — I usually reply within a day.
-            </p>
+        <div className="mt-16 grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20">
+          <div data-reveal className="flex min-w-0 flex-col gap-8">
+            <div className="mb-4 flex items-start gap-5 sm:gap-6">
+              <figure className="group relative shrink-0">
+                <img
+                  src={profile.photo.src}
+                  srcSet={profile.photo.srcSet}
+                  sizes="(max-width: 640px) 104px, 132px"
+                  width={profile.photo.width}
+                  height={profile.photo.height}
+                  alt={`${profile.short}, smiling, with glasses`}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-[104px] -rotate-3 rounded-2xl border border-line-2 object-cover grayscale transition-[filter,transform] duration-700 [transition-timing-function:var(--ease-heavy)] group-hover:rotate-0 group-hover:scale-[1.04] group-hover:grayscale-0 sm:w-[132px]"
+                />
+                <figcaption className="hand absolute -bottom-8 left-1/2 w-max -translate-x-1/2 rotate-[-4deg] text-fg-2" style={{ fontSize: "1.45rem" }}>
+                  that’s me ↑
+                </figcaption>
+              </figure>
+              <p className="lede max-w-[40ch]">
+                Hiring for an AI role, or need an LLM thing built and shipped? Tell me a bit about it, I usually answer within a day.
+              </p>
+            </div>
             <div>
-              <button type="button" onClick={copy} className="group flex items-center gap-4 text-left" data-cursor>
-                <span className="link-u text-[clamp(1.2rem,2.4vw,1.9rem)] font-semibold tracking-[-0.035em]">{profile.email}</span>
+              <button type="button" onClick={copy} className="group flex max-w-full flex-wrap items-center gap-x-4 gap-y-2 text-left" data-cursor>
+                <span className="link-u min-w-0 break-all text-[clamp(1.1rem,2.4vw,1.9rem)] font-semibold tracking-[-0.035em] sm:break-normal">{profile.email}</span>
                 <span className="relative grid h-8 min-w-16 place-items-center overflow-hidden rounded-full border border-line-2 px-3 font-mono text-[11px] text-fg-2">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.span key={copied ? "c" : "n"} initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -12, opacity: 0 }} transition={{ duration: 0.25 }}>
@@ -118,7 +139,7 @@ export function Contact() {
               <Field name="name" label="Name" autoComplete="name" error={errors.name} />
               <Field name="email" label="Email" type="email" autoComplete="email" error={errors.email} />
             </div>
-            <Field name="message" label="What are you building?" textarea error={errors.message} />
+            <Field name="message" label="What are you working on?" textarea error={errors.message} />
             {/* Honeypot */}
             <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
               <label>
@@ -127,13 +148,27 @@ export function Contact() {
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <button type="submit" disabled={state.kind === "sending"} className="btn btn-solid disabled:opacity-60" data-magnet>
-                {state.kind === "sending" ? "Sending…" : "Send message"} <Arrow />
+                {state.kind === "sending" ? "Sending…" : "Send it"} <Arrow />
               </button>
               <p role="status" aria-live="polite" className={cn("text-sm", state.kind === "error" ? "text-fg" : "text-fg-2")}>
-                {state.kind === "sent" && "Thanks — message received. I’ll get back to you soon."}
-                {state.kind === "error" && state.message}
+                {state.kind === "sent" && "Got it, thanks! I’ll write back soon."}
+                {state.kind === "error" && (
+                  <>
+                    {state.message}{" "}
+                    <a href={mailto} className="link-u font-medium">
+                      Email me instead
+                    </a>
+                  </>
+                )}
               </p>
             </div>
+            <p className="mt-6 text-[13px] text-fg-3">
+              Not a fan of forms?{" "}
+              <a href={mailto} className="link-u text-fg-2 hover:text-fg">
+                Just email me
+              </a>
+              .
+            </p>
           </form>
         </div>
       </div>

@@ -27,7 +27,7 @@ describe("CaseStudy template", () => {
   it("renders every documented section, metrics and links", () => {
     render(<CaseStudy project={fixture} next={{ ...fixture, slug: "next", status: "soon", domain: "Retrieval & knowledge" }} />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveAccessibleName(fixture.title);
-    for (const h of ["Problem & constraints", "Approach", "Architecture", "Evaluation", "Lessons & failure modes"]) {
+    for (const h of ["The problem", "How I went about it", "How it’s built", "How I tested it", "What broke, what I learned"]) {
       expect(screen.getByRole("heading", { name: h })).toBeInTheDocument();
     }
     expect(screen.getByText("94%")).toBeInTheDocument();
@@ -38,7 +38,7 @@ describe("CaseStudy template", () => {
 
   it("omits sections that have no content", () => {
     render(<CaseStudy project={{ ...fixture, lessons: undefined, architecture: [] }} />);
-    expect(screen.queryByRole("heading", { name: "Architecture" })).toBeNull();
-    expect(screen.queryByRole("heading", { name: "Lessons & failure modes" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "How it’s built" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "What broke, what I learned" })).toBeNull();
   });
 });

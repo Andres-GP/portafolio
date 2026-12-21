@@ -6,10 +6,10 @@ export function Stack() {
     <section id="stack" className="section !pt-0" aria-labelledby="stack-title">
       <div className="shell">
         <p className="eyebrow" data-reveal>
-          Capabilities
+          Toolbox
         </p>
         <h2 id="stack-title" className="h2 mt-5 max-w-[14ch]">
-          <Split text="The toolkit behind" /> <Split text="the work." className="serif font-normal" base={160} />
+          <Split text="What I actually" /> <Split text="use day to day." className="hand" base={160} />
         </h2>
         <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((g, i) => (

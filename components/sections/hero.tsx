@@ -4,6 +4,7 @@ import { Scramble } from "@/components/fx/scramble";
 import { MaskLines } from "@/components/fx/split";
 import { LocalTime } from "@/components/fx/local-time";
 import { Arrow } from "@/components/fx/arrow";
+import { Scribble } from "@/components/fx/scribble";
 import { profile } from "@/content/site";
 
 const after = (ms: number) => `calc(var(--intro) + ${ms}ms)`;
@@ -18,7 +19,8 @@ export function Hero() {
 
       <div className="shell relative z-10 flex min-h-[100svh] flex-col justify-end pb-8 pt-28 md:pb-10">
         <div data-reveal className="in mb-8 flex flex-wrap items-center gap-x-5 gap-y-2" style={{ ["--d" as string]: 0, animationDelay: after(150) }}>
-          <span className="flex items-center gap-2.5 rounded-full border border-line px-3 py-1.5 font-mono text-[11px] text-fg-2">
+          <span className="flex items-center gap-2.5 rounded-full border border-line py-1 pl-1 pr-3 font-mono text-[11px] text-fg-2">
+            <img src={profile.photo.src} srcSet={profile.photo.srcSet} sizes="28px" width={28} height={28} alt="" className="size-7 rounded-full object-cover object-[50%_30%] grayscale" fetchPriority="low" />
             <span className="live-dot" aria-hidden />
             {profile.availability}
           </span>
@@ -32,7 +34,7 @@ export function Hero() {
             lines={[
               "I build AI systems",
               <>
-                that hold up <span className="serif font-normal">in production.</span>
+                that don’t fall apart <Scribble>in prod.</Scribble>
               </>,
             ]}
           />
@@ -43,10 +45,10 @@ export function Hero() {
             <p className="lede max-w-[54ch]">{profile.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#work" className="btn btn-solid" data-magnet>
-                Selected work <Arrow />
+                See the work <Arrow />
               </a>
               <a href="#contact" className="btn btn-ghost" data-magnet>
-                Get in touch
+                Say hi
               </a>
             </div>
           </div>

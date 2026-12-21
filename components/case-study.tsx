@@ -6,11 +6,11 @@ import { Arrow } from "@/components/fx/arrow";
 /** Case-study template: problem → approach → architecture → evaluation → results → lessons. */
 export function CaseStudy({ project: p, next }: { project: Project; next?: Project }) {
   const blocks: { k: string; title: string; body?: string; list?: string[] }[] = [
-    { k: "01", title: "Problem & constraints", body: p.problem },
-    { k: "02", title: "Approach", list: p.approach },
-    { k: "03", title: "Architecture", list: p.architecture },
-    { k: "04", title: "Evaluation", body: p.evaluation },
-    { k: "05", title: "Lessons & failure modes", list: p.lessons },
+    { k: "01", title: "The problem", body: p.problem },
+    { k: "02", title: "How I went about it", list: p.approach },
+    { k: "03", title: "How it’s built", list: p.architecture },
+    { k: "04", title: "How I tested it", body: p.evaluation },
+    { k: "05", title: "What broke, what I learned", list: p.lessons },
   ].filter((b) => b.body || b.list?.length);
 
   return (

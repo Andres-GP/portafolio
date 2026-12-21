@@ -11,7 +11,7 @@ export function Credentials() {
             Education
           </p>
           <h2 id="credentials-title" className="h2 mt-5">
-            <Split text="Always" /> <Split text="studying." className="serif font-normal" base={120} />
+            <Split text="Still" /> <Split text="studying." className="hand" base={120} />
           </h2>
           <ul className="mt-12 space-y-px">
             {education.map((e, i) => (

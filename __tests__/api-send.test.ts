@@ -41,3 +41,50 @@ describe("POST /api/send", () => {
     expect(statuses.at(-1)).toBe(429);
   });
 });
+
+describe("POST /api/send with Resend", () => {
+  const ok = { name: "Grace <b>Hopper</b>", email: "grace@example.com", message: "Need an agent that files bugs for me." };
+  const send = vi.fn();
+
+  beforeEach(() => {
+    vi.resetModules();
+    send.mockReset();
+    vi.doMock("resend", () => ({ Resend: vi.fn(function () { return { emails: { send } }; }) }));
+    process.env.RESEND_API_KEY = "re_test";
+    process.env.EMAIL_TO = "to@example.com";
+    process.env.EMAIL_FROM = "onboarding@resend.dev";
+  });
+  afterEach(() => vi.doUnmock("resend"));
+
+  it("sends with a display-name sender, reply-to and escaped HTML", async () => {
+    send.mockResolvedValue({ data: { id: "1" }, error: null });
+    const { POST } = await import("@/app/api/send/route");
+    const res = await POST(req(ok, "5.5.5.5"));
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ success: true });
+    const arg = send.mock.calls[0][0];
+    expect(arg.from).toBe("Portfolio contact <onboarding@resend.dev>");
+    expect(arg.replyTo).toBe("grace@example.com");
+    expect(arg.html).toContain("Grace &lt;b&gt;Hopper&lt;/b&gt;");
+    expect(arg.html).not.toContain("<b>Hopper</b>");
+    expect(arg.text).toContain(ok.message);
+  });
+
+  it("keeps a sender that already has a display name", async () => {
+    process.env.EMAIL_FROM = "Andrés <hi@example.com>";
+    send.mockResolvedValue({ data: { id: "1" }, error: null });
+    const { POST } = await import("@/app/api/send/route");
+    await POST(req(ok, "6.6.6.6"));
+    expect(send.mock.calls[0][0].from).toBe("Andrés <hi@example.com>");
+  });
+
+  it("returns 502 when Resend reports an error", async () => {
+    send.mockResolvedValue({ data: null, error: { message: "domain not verified" } });
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { POST } = await import("@/app/api/send/route");
+    const res = await POST(req(ok, "7.7.7.7"));
+    expect(res.status).toBe(502);
+    expect((await res.json()).error).toBeTruthy();
+    errSpy.mockRestore();
+  });
+});

@@ -9,27 +9,28 @@ export const profile = {
   short: "Andrés García",
   role: "AI Engineer",
   roles: ["AI Engineer", "Senior Full-Stack Engineer"],
-  headline: "I build AI systems that hold up in production.",
+  headline: "I build AI systems that don't fall apart in prod.",
   intro:
-    "LLM-powered systems end to end: multi-agent pipelines, tool calling, MCP, RAG and schema-validated outputs, on Python/FastAPI services with CI/CD. I treat AI like any system that needs evidence: define the metric, test out of sample, track cost, latency and failure modes.",
+    "Hi, I'm Andrés. These days I mostly build LLM stuff end to end, agents that call tools, MCP servers, RAG over messy data, all running on Python/FastAPI with proper CI/CD. I come from quant research so I'm a bit obsessed with measuring things: if I can't put a number on it I don't really trust it.",
   location: "Bogotá, Colombia",
   timezone: "America/Bogota",
-  tzLabel: "UTC−5 · full US overlap",
+  tzLabel: "UTC−5, same hours as the US basically",
   languages: "English C1 · Spanish native",
-  availability: "Open to remote full-time & contract roles",
+  availability: "Open to remote work, full-time or contract",
   email: "andresgarciapedreros@gmail.com",
   phone: "+57 305 879 7720",
   cv: "/Andres_Garcia_CV_AI_Engineer.pdf",
+  photo: { src: "/me-240.webp", srcSet: "/me-240.webp 240w, /me-480.webp 480w", width: 240, height: 285 },
   url: "https://portafolio-coral-eta.vercel.app",
   socials: [
     { label: "GitHub", href: "https://github.com/Andres-GP" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/andres-felipe-garcia-pedreros/" },
   ],
   stats: [
-    { value: 6, suffix: "+", label: "Years shipping software" },
-    { value: 3, suffix: "", label: "LLM providers in production" },
-    { value: 50, suffix: "+", label: "Instruments in weekly data pipeline" },
-    { value: 8, suffix: "", label: "Cloud & AI certifications" },
+    { value: 6, suffix: "+", label: "Years writing software" },
+    { value: 3, suffix: "", label: "LLM providers I run in prod" },
+    { value: 50, suffix: "+", label: "Markets my pipeline refreshes weekly" },
+    { value: 8, suffix: "", label: "Certs this year (yes, eight)" },
   ],
 } as const;
 
@@ -62,8 +63,8 @@ export const projects: Project[] = [
     slug: "project-01",
     index: "01",
     domain: "Agents & orchestration",
-    title: "Case study in preparation",
-    tagline: "Multi-step agents with tool calling, retries and machine-checkable outputs.",
+    title: "Writing this one up",
+    tagline: "Agents that take several steps, call tools, retry when stuff breaks and give back outputs you can check automatically.",
     status: "soon",
     stack: ["Python", "FastAPI", "Claude API", "MCP", "Pydantic"],
     form: "graph",
@@ -72,8 +73,8 @@ export const projects: Project[] = [
     slug: "project-02",
     index: "02",
     domain: "Retrieval & knowledge",
-    title: "Case study in preparation",
-    tagline: "Retrieval over real data: chunking, embeddings, hybrid search and grounded answers.",
+    title: "Writing this one up",
+    tagline: "Search over real, messy data. Chunking, embeddings, hybrid search and answers that point back to the source.",
     status: "soon",
     stack: ["RAG", "Embeddings", "PostgreSQL", "Hybrid search", "AWS"],
     form: "manifold",
@@ -82,8 +83,8 @@ export const projects: Project[] = [
     slug: "project-03",
     index: "03",
     domain: "Evaluation & reliability",
-    title: "Case study in preparation",
-    tagline: "Offline evals, LLM-as-a-judge and cost/latency tracking that gate every release.",
+    title: "Writing this one up",
+    tagline: "Evals that run before every release, LLM-as-a-judge where it makes sense, and keeping an eye on cost and latency.",
     status: "soon",
     stack: ["Evals", "LLM-as-a-judge", "GitHub Actions", "Prompt caching"],
     form: "lattice",
@@ -91,13 +92,13 @@ export const projects: Project[] = [
 ];
 
 /** What every case study documents. Shown on slots that are still in preparation. */
-export const caseStudyOutline = ["Problem & constraints", "Architecture", "Eval harness & metrics", "Results, cost & latency", "Failure modes & lessons"];
+export const caseStudyOutline = ["The problem", "How it's built", "How I tested it", "Results, cost, latency", "What broke & what I learned"];
 
 export const method = [
-  { k: "01", title: "Define the metric", body: "Agree on what “good” means before writing a prompt: task success, groundedness, cost per run, p95 latency." },
-  { k: "02", title: "Constrain the output", body: "Schema-validated structured outputs instead of free-form text, so every agent step is machine-checkable." },
-  { k: "03", title: "Evaluate out of sample", body: "Offline eval sets, LLM-as-a-judge where it holds up, and held-out data — the same discipline as quant research." },
-  { k: "04", title: "Ship & monitor", body: "FastAPI services with CI/CD, retries and failure handling; track drift, spend and failure modes in production." },
+  { k: "01", title: "Pick the number first", body: "Before I write a single prompt we agree on what good looks like. Did the task get done, is the answer grounded, what does a run cost, how slow is p95." },
+  { k: "02", title: "Don't let it ramble", body: "Structured outputs with a schema instead of free text. That way every step an agent takes can be checked by code, not by me squinting at it." },
+  { k: "03", title: "Test on data it hasn't seen", body: "Offline eval sets, held-out data and LLM-as-a-judge when it's reliable enough. Same habit I picked up backtesting trading strategies." },
+  { k: "04", title: "Ship it, then watch it", body: "FastAPI services with CI/CD, retries and error handling. After launch I keep watching drift, spend and the weird ways it fails." },
 ];
 
 export type Job = { company: string; role: string; period: string; place: string; points: string[]; tags: string[] };
@@ -105,59 +106,59 @@ export type Job = { company: string; role: string; period: string; place: string
 export const experience: Job[] = [
   {
     company: "Alphaca Capital",
-    role: "Founder & AI Engineer — Quant Research and LLM Systems",
-    period: "Jul 2025 — Present",
+    role: "Founder & AI Engineer, quant research + LLM systems",
+    period: "Jul 2025 – now",
     place: "Remote",
     points: [
-      "Built AlphacaHub, an AI research platform (Electron + React, Python/FastAPI) where a multi-agent LLM pipeline — 5 strategy families × 4 agent roles: ideation, research, critique, screening — generates and filters trading hypotheses.",
-      "Agents return schema-validated structured outputs (YAML rules) instead of free-form code, evaluated automatically against a backtesting engine: every output is machine-checkable, reproducible and measurable.",
-      "Provider-configurable LLM orchestration (Gemini, OpenAI/Codex, Claude) on GitHub Actions with retries and failure handling for reliable multi-step runs.",
-      "Data layer that ingests, validates and refreshes data for 50+ instruments weekly; full production stack on FastAPI + Supabase, web app with auth and VPS-hosted execution, all with CI/CD.",
+      "Built AlphacaHub, an AI research platform (Electron + React on the front, Python/FastAPI behind). A multi-agent LLM pipeline comes up with trading ideas and filters them: 5 strategy families, 4 agent roles each (ideation, research, critique, screening).",
+      "The agents don't write free-form code, they return YAML rules that follow a schema. A backtesting engine checks every one automatically, so each output is reproducible and you can actually measure it.",
+      "You can swap the LLM provider (Gemini, OpenAI/Codex, Claude). Runs happen on GitHub Actions with retries and failure handling, because long multi-step runs fail in creative ways.",
+      "Data layer that pulls in, validates and refreshes 50+ instruments every week. Whole thing runs on FastAPI + Supabase, web app with auth, execution on a VPS, CI/CD everywhere.",
     ],
     tags: ["Multi-agent", "Structured outputs", "FastAPI", "Supabase", "GitHub Actions"],
   },
   {
     company: "Freelance",
     role: "Senior Full-Stack & AI Engineer",
-    period: "Jun 2025 — Present",
+    period: "Jun 2025 – now",
     place: "Remote",
     points: [
-      "LLM integrations and agent workflows with the Claude, Gemini and OpenAI APIs: tool calling, structured outputs, MCP servers and RAG over client data.",
-      "Python/FastAPI and Node.js backends with React/Next.js frontends, deployed on AWS and OCI with GitHub Actions CI/CD.",
-      "Own projects end to end — scoping, technical decisions, client communication and delivery to production.",
-      "AI-assisted development daily (Claude Code, Codex, Cursor) with a structured loop: context, plan, scoped execution, verification, review.",
+      "LLM integrations and agent workflows with the Claude, Gemini and OpenAI APIs. Tool calling, structured outputs, MCP servers and RAG on top of client data.",
+      "Backends in Python/FastAPI and Node.js, front ends in React/Next.js, deployed on AWS and OCI with GitHub Actions.",
+      "I take projects from start to finish, scoping, picking the tech, talking with the client and getting it to production.",
+      "I use AI tools every day (Claude Code, Codex, Cursor) but with a process: context, plan, small scoped changes, verify, review. Less bugs that way, honestly.",
     ],
     tags: ["Claude API", "MCP", "RAG", "AWS", "OCI"],
   },
   {
     company: "Globant",
-    role: "Web UI Developer Ssr Adv — Senior on select accounts",
-    period: "Oct 2023 — Feb 2025",
+    role: "Web UI Developer Ssr Adv, senior on some accounts",
+    period: "Oct 2023 – Feb 2025",
     place: "Remote",
     points: [
-      "Delivered production applications for enterprise clients as Senior Frontend Developer on select accounts (React, Next.js, AWS, Azure).",
-      "Technical point of contact with clients, translating business needs into technical solutions.",
-      "Mentored teammates and led technical improvement work across multi-cloud, micro-frontend and microservice architectures.",
+      "Shipped production apps for big enterprise clients, working as the senior frontend dev on a few accounts (React, Next.js, AWS, Azure).",
+      "Was the technical person clients talked to, turning what the business wanted into something we could build.",
+      "Mentored teammates and pushed technical improvements across multi-cloud, micro-frontend and microservice setups.",
     ],
     tags: ["React", "Next.js", "AWS", "Azure", "Micro-frontends"],
   },
   {
     company: "Kovah",
     role: "Software Engineer",
-    period: "Dec 2021 — Oct 2023",
+    period: "Dec 2021 – Oct 2023",
     place: "Remote",
     points: [
-      "Built, tested and optimized features for large-scale production web apps (React, Redux, Redux-Saga, TypeScript) with complex async data flows.",
-      "Interviewed engineering candidates; worked with design and product to turn requirements into shippable features.",
+      "Built, tested and sped up features for large production web apps (React, Redux, Redux-Saga, TypeScript) with a lot of async data flying around.",
+      "Interviewed engineering candidates and worked with design and product to turn requirements into features we could ship.",
     ],
     tags: ["TypeScript", "Redux-Saga", "Testing"],
   },
   {
     company: "A&L Software",
     role: "Software Developer & Team Lead",
-    period: "Jan 2020 — Dec 2021",
-    place: "Remote · Part-time",
-    points: ["Led coordination between the team and stakeholders; built and tested full-stack applications with React, Next.js and Node.js/Express."],
+    period: "Jan 2020 – Dec 2021",
+    place: "Remote, part-time",
+    points: ["My first lead role. Kept the team and stakeholders in sync and built and tested full-stack apps with React, Next.js and Node.js/Express."],
     tags: ["Node.js", "Express", "Leadership"],
   },
 ];
@@ -172,9 +173,9 @@ export const skills: { group: string; items: string[] }[] = [
 ];
 
 export const education = [
-  { title: "MicroMasters — Statistics and Data Science", org: "MITx · Massachusetts Institute of Technology", period: "2025 — Present", note: "Probability, inference, machine learning" },
-  { title: "Double Bachelor’s — Computer Engineering & Business Administration", org: "Universitat Oberta de Catalunya", period: "2026 — Present" },
-  { title: "MicroMasters — Finance", org: "MITx · Massachusetts Institute of Technology", period: "2025 — Present" },
+  { title: "MicroMasters in Statistics and Data Science", org: "MITx · Massachusetts Institute of Technology", period: "2025 – now", note: "probability, inference, ML" },
+  { title: "Double Bachelor’s, Computer Engineering & Business Administration", org: "Universitat Oberta de Catalunya", period: "2026 – now" },
+  { title: "MicroMasters in Finance", org: "MITx · Massachusetts Institute of Technology", period: "2025 – now" },
 ];
 
 export const certifications = [
@@ -190,16 +191,16 @@ export const certifications = [
 
 export type ArchiveItem = { title: string; summary: string; image: string; stack: string[]; github: string; demo?: string; year: string };
 
-/** Full-stack work from 2020–2025, kept as an archive: evidence of production engineering depth. */
+/** Full-stack work from 2020-2025, kept as an archive. */
 export const archive: ArchiveItem[] = [
-  { title: "E-Commerce & Admin", year: "2025", summary: "Turborepo monorepo: two micro-frontends and four microservices, GraphQL, full CI/CD.", image: "ecommerce-and-admin", stack: ["Next.js", "Microservices", "GraphQL", "MongoDB", "Turborepo"], github: "https://github.com/Andres-GP/e-commerce-and-admin", demo: "https://e-commerce-and-admin-ecommerce.vercel.app/" },
-  { title: "Socially", year: "2025", summary: "Full-stack social network: posts with images, comments, follows, notifications, auth.", image: "socially", stack: ["Next.js", "PostgreSQL", "Prisma", "Clerk"], github: "https://github.com/Andres-GP/Socially", demo: "https://socially-mu-ten.vercel.app/" },
-  { title: "SocialApp", year: "2024", summary: "i18n Next.js app with Firebase auth, Redux state and unit + component test suites.", image: "social-app", stack: ["Next.js", "Redux", "Firebase", "i18n"], github: "https://github.com/Andres-GP/SocialApp", demo: "https://social-app-puce-delta.vercel.app/es" },
-  { title: "Realestate", year: "2024", summary: "Real-estate site with composable UI, hooks/context architecture and CI.", image: "realestate", stack: ["Next.js", "TypeScript", "Radix UI"], github: "https://github.com/Andres-GP/realestate", demo: "https://real-state-seven-tau.vercel.app/" },
-  { title: "Weather", year: "2024", summary: "Global weather explorer on the OpenWeather API with search and detail views.", image: "weather", stack: ["Next.js", "REST API", "Vitest"], github: "https://github.com/Andres-GP/weather", demo: "https://weather-app-bay-seven-21.vercel.app/" },
-  { title: "Go Eat", year: "2023", summary: "Restaurant discovery and ordering front end with a component-driven design.", image: "go-eat", stack: ["Next.js", "React", "Tailwind"], github: "https://github.com/Andres-GP/go-eat", demo: "https://go-eat-it.vercel.app/" },
-  { title: "User Management System", year: "2022", summary: "Server-rendered CRUD system with Node.js, Express and MongoDB.", image: "ums", stack: ["Node.js", "Express", "MongoDB"], github: "https://github.com/Andres-GP/user-management-system", demo: "https://user-management-system-8r1h.onrender.com/" },
-  { title: "Blog", year: "2022", summary: "Node.js blog engine with templating, persistence and deployment on Render.", image: "node-blog", stack: ["Node.js", "Express", "EJS"], github: "https://github.com/Andres-GP/Blog", demo: "https://blog-3rab.onrender.com/" },
+  { title: "E-Commerce & Admin", year: "2025", summary: "The big one. Turborepo monorepo with two micro-frontends, four microservices, GraphQL and CI/CD for all of it.", image: "ecommerce-and-admin", stack: ["Next.js", "Microservices", "GraphQL", "MongoDB", "Turborepo"], github: "https://github.com/Andres-GP/e-commerce-and-admin", demo: "https://e-commerce-and-admin-ecommerce.vercel.app/" },
+  { title: "Socially", year: "2025", summary: "A small social network. Posts with images, comments, follows, notifications, login, the works.", image: "socially", stack: ["Next.js", "PostgreSQL", "Prisma", "Clerk"], github: "https://github.com/Andres-GP/Socially", demo: "https://socially-mu-ten.vercel.app/" },
+  { title: "SocialApp", year: "2024", summary: "Next.js app in two languages with Firebase auth, Redux, and more tests than it probably needed.", image: "social-app", stack: ["Next.js", "Redux", "Firebase", "i18n"], github: "https://github.com/Andres-GP/SocialApp", demo: "https://social-app-puce-delta.vercel.app/es" },
+  { title: "Realestate", year: "2024", summary: "Real estate listings site, built with reusable UI pieces, hooks and context, and CI.", image: "realestate", stack: ["Next.js", "TypeScript", "Radix UI"], github: "https://github.com/Andres-GP/realestate", demo: "https://real-state-seven-tau.vercel.app/" },
+  { title: "Weather", year: "2024", summary: "Search any city and get the weather. Uses the OpenWeather API, has search and a detail view.", image: "weather", stack: ["Next.js", "REST API", "Vitest"], github: "https://github.com/Andres-GP/weather", demo: "https://weather-app-bay-seven-21.vercel.app/" },
+  { title: "Go Eat", year: "2023", summary: "Front end for finding restaurants and ordering food. Mostly an excuse to get good at components.", image: "go-eat", stack: ["Next.js", "React", "Tailwind"], github: "https://github.com/Andres-GP/go-eat", demo: "https://go-eat-it.vercel.app/" },
+  { title: "User Management System", year: "2022", summary: "Classic server-rendered CRUD app with Node, Express and MongoDB. Old but it still runs.", image: "ums", stack: ["Node.js", "Express", "MongoDB"], github: "https://github.com/Andres-GP/user-management-system", demo: "https://user-management-system-8r1h.onrender.com/" },
+  { title: "Blog", year: "2022", summary: "A blog engine in Node.js, templates, a database, deployed on Render. One of my first real projects.", image: "node-blog", stack: ["Node.js", "Express", "EJS"], github: "https://github.com/Andres-GP/Blog", demo: "https://blog-3rab.onrender.com/" },
 ];
 
 export const nav = [

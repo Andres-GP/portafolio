@@ -81,9 +81,9 @@ export function Work() {
         <div className="shell relative z-10 flex h-full flex-col pb-8 pt-24 lg:pb-12">
           <header className="flex items-end justify-between gap-6">
             <div>
-              <p className="eyebrow">Selected work · AI engineering</p>
+              <p className="eyebrow">Work · the AI stuff</p>
               <h2 id="work-title" className="mt-3 text-[clamp(1.6rem,3vw,2.4rem)] font-semibold tracking-[-0.045em]">
-                Three systems, <span className="serif font-normal">measured.</span>
+                Three systems, <span className="hand">with numbers.</span>
               </h2>
             </div>
             <p className="tnum hidden font-mono text-sm text-fg-3 sm:block" aria-live="polite">
@@ -141,7 +141,7 @@ function ProjectPanel({ project: p }: { project: Project }) {
           <Scramble text={p.domain.toUpperCase()} className="eyebrow !text-fg-2" />
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-line px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-3">
             <span className={cn("size-1.5 rounded-full", live ? "bg-fg" : "border border-fg-3")} />
-            {live ? `Shipped${p.year ? ` · ${p.year}` : ""}` : "Case study in preparation"}
+            {live ? `Shipped${p.year ? ` · ${p.year}` : ""}` : "Still writing it up"}
           </span>
         </div>
       </div>
@@ -160,7 +160,7 @@ function ProjectPanel({ project: p }: { project: Project }) {
         </dl>
       ) : (
         <div className="mt-6 hidden border-t border-line pt-5 sm:block">
-          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-3">Each case study documents</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-3">What each write-up covers</p>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-fg-2">
             {caseStudyOutline.map((o, i) => (
               <li key={o} className="flex items-center gap-2">
@@ -183,11 +183,11 @@ function ProjectPanel({ project: p }: { project: Project }) {
       <div className="mt-7">
         {live ? (
           <Link href={`/work/${p.slug}`} className="btn btn-solid" data-magnet>
-            Read the case study <Arrow />
+            Read how I built it <Arrow />
           </Link>
         ) : (
           <a href="#contact" className="btn btn-ghost" data-magnet>
-            Ask for a live walkthrough <Arrow />
+            Want a demo? Ask me <Arrow />
           </a>
         )}
       </div>

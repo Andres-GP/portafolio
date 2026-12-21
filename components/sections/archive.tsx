@@ -25,15 +25,15 @@ export function Archive() {
           <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end">
             <div>
               <p className="eyebrow" data-reveal>
-                Archive · 2020 — 2025
+                Archive · 2020 – 2025
               </p>
               <h2 id="archive-title" className="h2 mt-5">
-                <Split text="Before AI:" /> <Split text="five years of full-stack." className="serif font-normal" base={160} />
+                <Split text="Before AI," /> <Split text="five years of full-stack." className="hand" base={160} />
               </h2>
             </div>
             <div data-reveal style={{ ["--d" as string]: 140 }}>
               <p className="lede max-w-[46ch]">
-                The production foundations my AI work stands on — micro-frontends, microservices, auth, testing and CI/CD on every repo. Kept here as an archive.
+                This is where I learned to ship. Micro-frontends, microservices, auth, tests and CI/CD on pretty much every repo. Its older work but my AI projects stand on it, so it stays here.
               </p>
             </div>
           </div>
@@ -127,19 +127,35 @@ function Rail() {
         {archive.map((a, i) => (
           <li key={a.title} className="w-[min(82vw,440px)] shrink-0" data-reveal style={{ ["--d" as string]: Math.min(i, 3) * 90 }}>
             <article data-tilt="3" data-spot className="group flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-surface">
-              <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-2">
-                <img
-                  src={`/previews/${a.image}-640.webp`}
-                  srcSet={`/previews/${a.image}-640.webp 640w, /previews/${a.image}-1200.webp 1200w`}
-                  sizes="(max-width: 640px) 82vw, 440px"
-                  alt={`${a.title} — screenshot`}
-                  loading="lazy"
-                  decoding="async"
-                  width={640}
-                  height={364}
-                  className="size-full object-cover object-top grayscale transition-[filter,transform] duration-700 [transition-timing-function:var(--ease-heavy)] group-hover:scale-[1.04] group-hover:grayscale-0"
-                />
-                <span className="tnum absolute left-4 top-4 rounded-full bg-bg/85 px-2.5 py-1 font-mono text-[10.5px] text-fg backdrop-blur">{a.year}</span>
+              <div className="shot relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-2" data-parallax>
+                {[false, true].map((color) => (
+                  <img
+                    key={String(color)}
+                    src={`/previews/${a.image}-640.webp`}
+                    srcSet={`/previews/${a.image}-640.webp 640w, /previews/${a.image}-1200.webp 1200w`}
+                    sizes="(max-width: 640px) 82vw, 440px"
+                    alt={color ? "" : `Screenshot of ${a.title}`}
+                    aria-hidden={color || undefined}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    width={640}
+                    height={364}
+                    className={color ? "shot-img shot-color" : "shot-img shot-mono"}
+                  />
+                ))}
+                <span aria-hidden className="shot-shine" />
+                <span className="tnum absolute left-4 top-4 z-[2] rounded-full bg-bg/85 px-2.5 py-1 font-mono text-[10.5px] text-fg backdrop-blur">{a.year}</span>
+                <a
+                  href={a.demo ?? a.github}
+                  target="_blank"
+                  rel="noopener"
+                  tabIndex={-1}
+                  aria-hidden
+                  className="shot-cta absolute bottom-4 right-4 z-[2] inline-flex items-center gap-1.5 rounded-full bg-fg px-3.5 py-2 text-[12px] font-medium text-bg"
+                >
+                  {a.demo ? "Open live" : "See code"} <Arrow />
+                </a>
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-baseline justify-between gap-3">

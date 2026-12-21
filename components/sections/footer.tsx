@@ -7,7 +7,7 @@ export function Footer() {
       <div className="shell grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="text-xl font-semibold tracking-[-0.03em]">{profile.short}</p>
-          <p className="mt-2 max-w-[36ch] text-sm text-fg-2">AI Engineer building LLM systems that are measured, reliable and shipped.</p>
+          <p className="mt-2 max-w-[36ch] text-sm text-fg-2">AI engineer in Bogotá. I build LLM systems and try to measure everything.</p>
         </div>
         <nav aria-label="Footer">
           <p className="eyebrow">Index</p>
@@ -46,7 +46,7 @@ export function Footer() {
       </div>
       <div className="shell flex flex-wrap items-center justify-between gap-4 border-t border-line py-6 font-mono text-[11px] uppercase tracking-[0.1em] text-fg-3">
         <span>© {new Date().getFullYear()} {profile.name}</span>
-        <span className="hidden md:inline">Next.js · three.js · WebGL — designed & built by me</span>
+        <span className="hidden md:inline">Next.js · three.js · WebGL, designed and built by me</span>
         <a href="#top" className="group inline-flex items-center gap-2 hover:text-fg">
           Back to top <Arrow className="-rotate-90" />
         </a>

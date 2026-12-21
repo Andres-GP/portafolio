@@ -94,7 +94,7 @@ function Nav() {
             <span aria-hidden className="grid size-9 place-items-center rounded-full border border-line-2 font-mono text-[11px] font-semibold tracking-tight transition-colors duration-300 group-hover:bg-fg group-hover:text-bg">
               AG
             </span>
-            <span className="sr-only sm:hidden">{profile.short} — home</span>
+            <span className="sr-only sm:hidden">{profile.short}, home</span>
             <span className="hidden flex-col leading-tight sm:flex">
               <span className="text-[13px] font-medium">{profile.short}</span>
               <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-fg-3">{profile.role}</span>

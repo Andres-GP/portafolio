@@ -11,11 +11,11 @@ export function Method() {
               Method
             </p>
             <h2 id="method-title" className="h2 mt-5">
-              <Split text="AI, tested like" /> <Split text="a trading strategy." className="serif font-normal" base={220} />
+              <Split text="I test AI like" /> <Split text="a trading strategy." className="hand" base={220} />
             </h2>
           </div>
           <p className="lede max-w-[46ch] lg:justify-self-end" data-reveal style={{ ["--d" as string]: 150 }}>
-            My background in quantitative research shapes how I ship LLM systems: no metric, no release. Every agent output is checkable, every change is evaluated out of sample, and cost and latency are first-class numbers.
+            Years of backtesting trading ideas left me with one rule, if theres no metric it doesn’t ship. Every agent output gets checked, every change gets tested on data it hasn’t seen, and cost and latency matter as much as accuracy.
           </p>
         </div>
 

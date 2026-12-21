@@ -25,6 +25,16 @@ describe("site content", () => {
     });
   });
 
+  it("ships both sizes of the profile photo", () => {
+    for (const w of [240, 480]) expect(existsSync(path.join("public", `me-${w}.webp`))).toBe(true);
+    expect(profile.photo.srcSet).toContain("/me-480.webp 480w");
+  });
+
+  it("keeps em dashes out of the visible copy (dates excluded)", () => {
+    const copy = JSON.stringify({ profile, projects, experience: experience.map(({ period, ...j }) => j), archive, skills });
+    expect(copy).not.toContain("—");
+  });
+
   it("ships the résumé PDF that the nav links to", () => {
     expect(existsSync(path.join("public", profile.cv))).toBe(true);
   });

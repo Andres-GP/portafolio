@@ -13,14 +13,14 @@ export function Experience() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="eyebrow" data-reveal>
-              Experience · 2020 — now
+              Experience · 2020 – now
             </p>
             <h2 id="experience-title" className="h2 mt-5">
-              <Split text="Six years of" /> <Split text="shipping." className="serif font-normal" base={160} />
+              <Split text="Six years of" /> <Split text="shipping stuff." className="hand" base={160} />
             </h2>
           </div>
           <p className="lede max-w-[40ch]" data-reveal style={{ ["--d" as string]: 120 }}>
-            From enterprise front ends at Globant to founding an AI research platform — always owning delivery end to end.
+            Went from enterprise front ends at Globant to building my own AI research platform. The constant: I like owning things from the first call to production.
           </p>
         </div>
 

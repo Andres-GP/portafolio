@@ -78,7 +78,8 @@ export function useRevealObserver() {
 }
 
 /**
- * Light that follows the cursor on [data-spot], gentle 3D tilt on [data-tilt], magnetism on [data-magnet].
+ * Light that follows the cursor on [data-spot], gentle 3D tilt on [data-tilt], magnetism on [data-magnet],
+ * and cursor coordinates (--cx/--cy px, --px/--py in -1..1) on [data-parallax] for image hovers.
  * A single passive listener, batched to one rAF (AlphacaHub useAmbientFx).
  */
 export function useAmbientFx() {
@@ -110,6 +111,16 @@ export function useAmbientFx() {
         const r = spot.getBoundingClientRect();
         spot.style.setProperty("--mx", `${e.clientX - r.left}px`);
         spot.style.setProperty("--my", `${e.clientY - r.top}px`);
+      }
+      const par = t?.closest<HTMLElement>("[data-parallax]");
+      if (par) {
+        const r = par.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        par.style.setProperty("--cx", `${x}px`);
+        par.style.setProperty("--cy", `${y}px`);
+        par.style.setProperty("--px", `${(x / r.width - 0.5) * 2}`);
+        par.style.setProperty("--py", `${(y / r.height - 0.5) * 2}`);
       }
       const tilt = t?.closest<HTMLElement>("[data-tilt]") ?? null;
       if (tilt !== tilted) untilt();

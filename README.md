@@ -13,7 +13,8 @@ A monochrome, WebGL-driven portfolio for AI engineering work. Built with Next.js
 - **Selected work, one particle system with three forms:** scroll morphs 16k GPU particles between an **agent graph** (request pulses travel along the edges), an **embedding manifold** (clusters and a query beam into top‑k) and an **eval board** (wireframe score bars with a pass threshold). Each form holds while its project is read. Labels are projected from 3D into crisp HTML.
 - **Motion language from AlphacaHub:** heavy‑settle easing, blur‑to‑sharp word reveals, scramble eyebrows, count‑up figures, cursor spotlight, 3D tilt, magnetic buttons, comet wires, sheen sweeps.
 - **Black ↔ white:** the theme toggle flips the palette with a circular View Transition. The archive is an inverted zone that opens with a scroll‑linked clip‑path.
-- **Archive:** the 2020–2025 full‑stack projects are kept as a secondary chapter. It is a draggable rail with grayscale‑to‑colour previews.
+- **Archive:** the 2020–2025 full‑stack projects are kept as a secondary chapter. It is a draggable rail; hovering a screenshot spreads colour out from the cursor, drifts the image with it, sweeps a shine and reveals an "Open live" button.
+- **Voice:** the copy is first person and deliberately loose (a few slips are on purpose). Accent words use a handwritten face (Caveat) with a marker underline instead of an italic serif.
 
 ## Performance & quality
 
@@ -21,7 +22,8 @@ A monochrome, WebGL-driven portfolio for AI engineering work. Built with Next.js
 - The shared stage (`lib/three/stage.ts`) caps DPR and FPS. It pauses when off‑screen or when the tab is hidden, and adapts quality (resolution first, then bloom) on slow GPUs. It honours `prefers-reduced-motion` by rendering one frame and frees all GPU memory on unmount.
 - **Background calibration:** the final pass maps the composer's cleared background to the exact page colour. The canvas edges are invisible in both themes.
 - The intro runs in CSS only (`@property` counter), uses no JS on the critical path, and is skipped on repeat visits.
-- Previews are WebP at 640w and 1200w, generated from `assets/previews` with `npm run images`. That cut them from 11 MB to 308 KB.
+- Previews are WebP at 640w and 1200w, generated from `assets/previews` with `npm run images`. That cut them from 11 MB to 308 KB. The same script crops the portrait (`assets/avatar.png`) into `public/me-240.webp` and `me-480.webp`.
+- The handwritten font is self‑hosted as a 17 KB subset (`app/fonts`, rebuilt with `scripts/subset-font.sh`) instead of the 74 KB Google file, which kept LCP where it was.
 - SEO: metadata, generated OG image, sitemap, robots and a JSON‑LD `Person`. Security headers are set in `next.config.mjs`.
 - Accessibility: skip link, semantic landmarks, keyboard‑reachable controls, `aria-expanded`/`aria-current`, a no‑JS fallback and reduced‑motion support.
 
