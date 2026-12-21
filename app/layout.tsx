@@ -2,8 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Instrument_Serif } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { profile } from "@/content/site";
@@ -75,8 +73,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Chrome />
         {children}
         <div className="grain" aria-hidden />
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   );
