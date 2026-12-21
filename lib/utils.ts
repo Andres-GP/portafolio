@@ -1,13 +1,9 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
 
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+export const cn = (...inputs: ClassValue[]) => clsx(inputs);
 
-export const scrollToSection = (sectionId: string) => {
-  const element = document.getElementById(sectionId);
-  if (element) {
-    element.scrollIntoView({ behavior: "smooth" });
-  }
-};
+export const isServer = typeof window === "undefined";
+
+export const prefersReducedMotion = () => !isServer && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));

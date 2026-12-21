@@ -7,13 +7,6 @@ on:
         required: false
         type: string
         default: "22"
-    secrets:
-      RESEND_API_KEY:
-        required: true
-      EMAIL_TO:
-        required: true
-      EMAIL_FROM:
-        required: true
 
 jobs:
   build:
@@ -24,14 +17,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ inputs['node-version'] }}
-          cache: "npm"
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build project
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Unit & integration tests
+        run: npm test
+
+      - name: Production build
         run: npm run build
-        env:
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          EMAIL_TO: ${{ secrets.EMAIL_TO }}
-          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}

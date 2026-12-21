@@ -1,63 +1,24 @@
-import { POST } from "../app/api/send/route";
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { contactSchema, escapeHtml } from "@/lib/contact";
 
-let mockSend: any;
+describe("contact schema", () => {
+  const ok = { name: "Ada Lovelace", email: "ada@example.com", message: "Let's build an eval harness together." };
 
-vi.mock("resend", () => {
-  return {
-    Resend: class {
-      emails = {
-        send: (...args: any[]) => mockSend(...args),
-      };
-    },
-  };
-});
-
-describe("POST /api/send", () => {
-  beforeEach(() => {
-    mockSend = vi.fn();
+  it("accepts a valid message", () => {
+    expect(contactSchema.safeParse(ok).success).toBe(true);
   });
 
-  it("Should return error 400 if fields are missing", async () => {
-    const req = new Request("http://localhost/api/send", {
-      method: "POST",
-      body: JSON.stringify({ name: "Andrés" }),
-    });
-
-    const res = await POST(req);
-    expect(res.status).toBe(400);
+  it("rejects bad emails, short messages and oversized input", () => {
+    expect(contactSchema.safeParse({ ...ok, email: "nope" }).success).toBe(false);
+    expect(contactSchema.safeParse({ ...ok, message: "hi" }).success).toBe(false);
+    expect(contactSchema.safeParse({ ...ok, message: "x".repeat(4001) }).success).toBe(false);
   });
 
-  it("Should send an email if all fields are present", async () => {
-    mockSend.mockResolvedValueOnce({ id: "123" });
-
-    const req = new Request("http://localhost/api/send", {
-      method: "POST",
-      body: JSON.stringify({
-        name: "Andrés",
-        email: "test@example.com",
-        message: "Hola",
-      }),
-    });
-
-    const res = await POST(req);
-    expect(mockSend).toHaveBeenCalledTimes(1);
-    expect(res.status).toBe(200);
+  it("parses the honeypot so the route can drop bot submissions quietly", () => {
+    const r = contactSchema.safeParse({ ...ok, company: "spam inc" });
+    expect(r.success && r.data.company).toBe("spam inc");
   });
 
-  it("should return 500 if Resend fails", async () => {
-    mockSend.mockRejectedValueOnce(new Error("Fallo de envío"));
-
-    const req = new Request("http://localhost/api/send", {
-      method: "POST",
-      body: JSON.stringify({
-        name: "Andrés",
-        email: "test@example.com",
-        message: "Hola",
-      }),
-    });
-
-    const res = await POST(req);
-    expect(res.status).toBe(500);
+  it("escapes HTML so messages cannot inject markup into the email", () => {
+    expect(escapeHtml(`<img src=x onerror="alert('1')">&`)).toBe("&lt;img src=x onerror=&quot;alert(&#39;1&#39;)&quot;&gt;&amp;");
   });
 });

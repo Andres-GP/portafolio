@@ -2,7 +2,8 @@ name: Lighthouse CI
 
 on:
   schedule:
-    - cron: "0 3 * * 1" # Lunes 3 AM UTC
+    - cron: "0 3 * * 1" # Mondays 03:00 UTC
+  workflow_dispatch:
 
 jobs:
   lighthouse:
@@ -12,7 +13,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install Lighthouse CI
-        run: npm install -g @lhci/cli
-      - name: Run Lighthouse audit
-        run: lhci autorun
+      - name: Run Lighthouse audit against production
+        run: npx -y @lhci/cli@0.15.x autorun

@@ -6,7 +6,6 @@ on:
   push:
     branches: [master]
 
-# Evita múltiples ejecuciones colgadas en la misma rama
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -15,24 +14,4 @@ jobs:
   quality-checks:
     uses: ./.github/workflows/reusable-build.yml
     with:
-      node-version: 22
-    secrets:
-      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-      EMAIL_TO: ${{ secrets.EMAIL_TO }}
-      EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
-
-  unit-tests:
-    runs-on: ubuntu-22.04
-    needs: quality-checks
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
+      node-version: "22"

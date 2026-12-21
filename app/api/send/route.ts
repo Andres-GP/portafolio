@@ -1,46 +1,64 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { contactSchema, escapeHtml } from "@/lib/contact";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Best-effort, per-instance rate limit: 5 messages / 10 min / IP.
+const hits = new Map<string, number[]>();
+const WINDOW = 10 * 60 * 1000;
+const LIMIT = 5;
 
-export async function POST(req: Request): Promise<NextResponse> {
+function limited(ip: string) {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW);
+  recent.push(now);
+  hits.set(ip, recent);
+  return recent.length > LIMIT;
+}
+
+export async function POST(req: Request) {
+  let body: unknown;
   try {
-    const { name, email, message } = await req.json();
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  }
+  const parsed = contactSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid input." }, { status: 400 });
+  }
+  const { name, email, message, company } = parsed.data;
+  // Bots fill the honeypot: pretend success, send nothing.
+  if (company) return NextResponse.json({ success: true });
 
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: "All fields are required." },
-        { status: 400 }
-      );
-    }
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  if (limited(ip)) return NextResponse.json({ error: "Too many messages — please try again later." }, { status: 429 });
 
-    await resend.emails.send({
-      from: process.env.EMAIL_FROM!,
-      to: process.env.EMAIL_TO!,
-      subject: `New message from ${name}`,
+  const key = process.env.RESEND_API_KEY;
+  const to = process.env.EMAIL_TO;
+  const from = process.env.EMAIL_FROM;
+  if (!key || !to || !from) {
+    console.error("Contact form is not configured (RESEND_API_KEY / EMAIL_TO / EMAIL_FROM).");
+    return NextResponse.json({ error: "The form is temporarily unavailable — please email me directly." }, { status: 503 });
+  }
+
+  try {
+    const resend = new Resend(key);
+    const { error } = await resend.emails.send({
+      from,
+      to,
+      subject: `Portfolio — new message from ${name.slice(0, 60)}`,
       replyTo: email,
-      html: `
-        <div style="font-family: sans-serif; line-height: 1.6; color: #333;">
-          <h2>📬 New Message from Your Portfolio</h2>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Message:</strong></p>
-          <p>${message}</p>
-          <br/>
-          <hr/>
-          <p style="font-size: 0.8rem; color: #777;">
-            This message was sent from your portfolio contact form.
-          </p>
-        </div>
-      `,
+      text: `${name} <${email}>\n\n${message}`,
+      html: `<div style="font-family:system-ui,sans-serif;line-height:1.6;color:#111">
+        <p style="font:12px monospace;letter-spacing:.1em;text-transform:uppercase;color:#777">New message · portfolio</p>
+        <p><strong>${escapeHtml(name)}</strong> &lt;${escapeHtml(email)}&gt;</p>
+        <p style="white-space:pre-wrap">${escapeHtml(message)}</p>
+      </div>`,
     });
-
+    if (error) throw new Error(error.message);
     return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error("Email error:", error);
-    return NextResponse.json(
-      { error: "Failed to send email." },
-      { status: 500 }
-    );
+  } catch (err) {
+    console.error("Email error:", err);
+    return NextResponse.json({ error: "Couldn’t send right now — please email me directly." }, { status: 502 });
   }
 }

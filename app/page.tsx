@@ -1,25 +1,29 @@
-import React from "react";
-
-import { Hero } from "@/components/hero";
-import { About } from "@/components/about";
-import { Experience } from "@/components/experience";
-import { Education } from "@/components/education";
-import { Projects } from "@/components/projects";
-import { Contact } from "@/components/contact";
-import { Navigation } from "@/components/navigation";
+import { Hero } from "@/components/sections/hero";
+import { Marquee } from "@/components/sections/marquee";
+import { Work } from "@/components/sections/work";
+import { Method } from "@/components/sections/method";
+import { Experience } from "@/components/sections/experience";
+import { Stack } from "@/components/sections/stack";
+import { Archive } from "@/components/sections/archive";
+import { Credentials } from "@/components/sections/credentials";
+import { Contact } from "@/components/sections/contact";
+import { Footer } from "@/components/sections/footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
-      <Navigation />
-      <main className="mx-auto max-w-7xl px-6 lg:px-8">
+    <>
+      <main id="main">
         <Hero />
-        <About />
+        <Marquee />
+        <Work />
+        <Method />
         <Experience />
-        <Education />
-        <Projects />
+        <Stack />
+        <Archive />
+        <Credentials />
         <Contact />
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }

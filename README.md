@@ -1,69 +1,56 @@
-# 💼 Portafolio
+# Andrés García — AI Engineer portfolio
 
-[![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?logo=vercel)](https://vercel.com/)
+[![CI](https://github.com/Andres-GP/portafolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Andres-GP/portafolio/actions/workflows/ci.yml)
+[![Deploy](https://github.com/Andres-GP/portafolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/Andres-GP/portafolio/actions/workflows/deploy.yml)
 
-A sleek **portfolio and landing page** built with **Next.js + TypeScript**, featuring **3D animations**, **email integration**, and a **modern UI** powered by **TailwindCSS** and **Radix UI**.  
-Designed for performance, interactivity, and accessibility.
+**Live:** https://portafolio-coral-eta.vercel.app
 
----
+A monochrome, WebGL-driven portfolio for AI engineering work. Built with Next.js 16, React 19, three.js, framer-motion and Lenis.
 
-## 🚀 Live Demo
+## Highlights
 
-👉 [View Live Portfolio](https://portafolio-coral-eta.vercel.app/)
+- **Hero, "latent core":** a faceted glass crystal (physical transmission with dispersion) refracts a simplex-noise point sphere, with orbiting token lanes and a rolling particle field. The only colour on the site comes from light dispersing through the glass.
+- **Selected work, one particle system with three forms:** scroll morphs 16k GPU particles between an **agent graph** (request pulses travel along the edges), an **embedding manifold** (clusters and a query beam into top‑k) and an **eval board** (wireframe score bars with a pass threshold). Each form holds while its project is read. Labels are projected from 3D into crisp HTML.
+- **Motion language from AlphacaHub:** heavy‑settle easing, blur‑to‑sharp word reveals, scramble eyebrows, count‑up figures, cursor spotlight, 3D tilt, magnetic buttons, comet wires, sheen sweeps.
+- **Black ↔ white:** the theme toggle flips the palette with a circular View Transition. The archive is an inverted zone that opens with a scroll‑linked clip‑path.
+- **Archive:** the 2020–2025 full‑stack projects are kept as a secondary chapter. It is a draggable rail with grayscale‑to‑colour previews.
 
----
+## Performance & quality
 
-## ✨ Features
+- three.js is **dynamically imported after first paint**, so it is never in the critical bundle. The hero loads on idle and the work scene loads near the viewport.
+- The shared stage (`lib/three/stage.ts`) caps DPR and FPS. It pauses when off‑screen or when the tab is hidden, and adapts quality (resolution first, then bloom) on slow GPUs. It honours `prefers-reduced-motion` by rendering one frame and frees all GPU memory on unmount.
+- **Background calibration:** the final pass maps the composer's cleared background to the exact page colour. The canvas edges are invisible in both themes.
+- The intro runs in CSS only (`@property` counter), uses no JS on the critical path, and is skipped on repeat visits.
+- Previews are WebP at 640w and 1200w, generated from `assets/previews` with `npm run images`. That cut them from 11 MB to 308 KB.
+- SEO: metadata, generated OG image, sitemap, robots and a JSON‑LD `Person`. Security headers are set in `next.config.mjs`.
+- Accessibility: skip link, semantic landmarks, keyboard‑reachable controls, `aria-expanded`/`aria-current`, a no‑JS fallback and reduced‑motion support.
 
-- 🎨 **Interactive 3D animations** using Spline.
-- 🌙 **Theme switcher** with `next-themes` and persistence.
-- 📧 **Contact form** with validation (Zod + React Hook Form) and email sending via **Resend**.
-- 🧩 **Composable components** with Radix UI and TailwindCSS.
-- 📱 **Fully responsive**, optimized for all devices.
-- ✨ **Smooth animations and transitions** with Tailwind Animate.
-- 🧪 **Component & Unit Testing** with Vitest.
+## Publishing a project
 
----
+All copy lives in [`content/site.ts`](content/site.ts). Each of the three slots in `projects` starts as `status: "soon"`, which shows the domain plus what the case study will cover.
 
-## 🧰 Tech Stack
+To publish one:
 
-| Category          | Technology                           |
-| ----------------- | ------------------------------------ |
-| **Framework**     | Next.js 14                           |
-| **Language**      | TypeScript                           |
-| **Styling**       | TailwindCSS, tailwind-merge, animate |
-| **UI Components** | Radix UI, Geist, Lucide Icons        |
-| **3D Animations** | Spline React                         |
-| **Forms & Email** | React Hook Form + Zod + Resend       |
-| **Charts**        | Recharts                             |
-| **Themes**        | next-themes                          |
-| **Analytics**     | Vercel Analytics                     |
-| **Testing**       | Vitest                               |
+1. Fill `title`, `tagline`, `problem`, `approach`, `architecture`, `evaluation`, `metrics`, `lessons`, `stack` and `links`.
+2. Set `status: "live"`.
 
----
+The Work panel then shows the metrics and a **Read the case study** button. A static page is generated at `/work/<slug>` and added to the sitemap.
 
-## ⚙️ CI/CD & Automation
+## Scripts
 
-This project includes a full GitHub Actions workflow for continuous integration, testing, and deployment:
+```bash
+npm run dev        # local dev
+npm run build      # production build (type-checked)
+npm test           # vitest: content integrity, contact API, case-study template, motion math
+npm run typecheck
+npm run images     # regenerate WebP previews
+```
 
-- **Continuous Integration (CI)**
+The contact form needs `RESEND_API_KEY`, `EMAIL_TO` and `EMAIL_FROM`. These are already configured in Vercel.
 
-  - Runs on `push` or `pull_request` events to `master`.
-  - Lints code with **ESLint**.
-  - Builds the project.
-  - Runs **unit and integration tests** using **Jest**.
+## CI/CD
 
-- **Continuous Deployment (CD)**
-
-  - Automatic deployment to **Vercel** after CI succeeds.
-  - Manual approval required for production deployment.
-  - Discord notifications for successful production deployments.
-  - [CI/CD Discord channel here!](https://discord.com/channels/1433886988158763124/1433886988980719819)
-
-- **Performance & Quality Checks**
-
-  - Weekly **Lighthouse audits** scheduled with GitHub Actions.
-  - Dependabot keeps **npm dependencies** and **GitHub Actions** up-to-date weekly.
-
-- **Reusable Workflows**
-  - CI tasks are modularized in a **reusable workflow** for maintainability and consistency.
+- **CI** runs on every push and PR to `master`: type check, tests and a production build.
+- **Deploy** runs after CI passes on `master`: `vercel pull`, `vercel build --prod` and `vercel deploy --prebuilt --prod`, followed by a Discord notification.
+- **Lighthouse** audits production weekly.
+- **Dependabot** updates npm packages and Actions weekly.
