@@ -35,6 +35,14 @@ export const profile = {
 } as const;
 
 export type ProjectStatus = "live" | "soon";
+/** Node kinds say where the model is used, where code decides and where something checks. */
+export type DiagramNode = { id: string; label: string; sub?: string; kind: "ai" | "code" | "check" | "data" | "user" };
+export type Diagram = {
+  columns: { title: string; nodes: DiagramNode[] }[];
+  /** [from, to, label?]. Same-column edges drop straight down. */
+  edges: [string, string, string?][];
+  note?: string;
+};
 export type Metric = { value: string; label: string };
 export type Project = {
   slug: string;
@@ -56,6 +64,8 @@ export type Project = {
   links?: { label: string; href: string }[];
   /** Live app, embedded on the case study so people can poke at it right there. */
   demo?: { url: string; embed: string };
+  /** Architecture diagram shown in the "How it's built" block. */
+  diagram?: Diagram;
   /** 3D form the shared particle system takes while this project is in view. */
   form: "graph" | "manifold" | "lattice";
 };
@@ -105,6 +115,47 @@ export const projects: Project[] = [
       { label: "Code on GitHub", href: "https://github.com/Andres-GP/gapless" },
     ],
     demo: { url: "https://gapless-co.vercel.app", embed: "https://gapless-co.vercel.app/?ejemplo" },
+    diagram: {
+      columns: [
+        { title: "Browser", nodes: [
+          { id: "pdf", label: "Your PDF", sub: "never leaves the browser", kind: "user" },
+          { id: "parse", label: "Table parser", sub: "pdf.js, no model", kind: "code" },
+        ] },
+        { title: "Check", nodes: [
+          { id: "weeks", label: "Weeks check", sub: "rows vs. total printed on the PDF", kind: "check" },
+          { id: "redact", label: "Redaction", sub: "IDs, names, salaries become tokens", kind: "code" },
+        ] },
+        { title: "Fallback", nodes: [
+          { id: "eval", label: "Extraction eval", sub: "synthetic records, 100% recall", kind: "check" },
+          { id: "gemini", label: "Gemini extraction", sub: "structured output, retries, self-check", kind: "ai" },
+        ] },
+        { title: "Engine", nodes: [
+          { id: "engine", label: "Gap engine", sub: "deterministic math, unit tested", kind: "code" },
+        ] },
+        { title: "Explain", nodes: [
+          { id: "agent", label: "Assistant", sub: "tool calling over the findings", kind: "ai" },
+          { id: "guard", label: "Number guardrail", sub: "retry once, then flag", kind: "check" },
+        ] },
+        { title: "You get", nodes: [
+          { id: "out", label: "Findings", sub: "timeline, weeks at stake", kind: "user" },
+          { id: "letter", label: "Claim letter", sub: "ready to file", kind: "user" },
+        ] },
+      ],
+      edges: [
+        ["pdf", "parse"],
+        ["parse", "weeks", "rows"],
+        ["weeks", "redact", "if it fails"],
+        ["weeks", "engine", "passes"],
+        ["redact", "gemini", "tokens"],
+        ["eval", "gemini", "scores"],
+        ["gemini", "engine", "rows"],
+        ["engine", "agent", "findings"],
+        ["agent", "guard"],
+        ["guard", "out", "verified"],
+        ["guard", "letter"],
+      ],
+      note: "The model only reads and explains. Every number comes from the engine.",
+    },
     form: "graph",
   },
   {
@@ -152,6 +203,47 @@ export const projects: Project[] = [
       { label: "Code on GitHub", href: "https://github.com/Andres-GP/duediligente" },
     ],
     demo: { url: "https://duediligente.vercel.app", embed: "https://duediligente.vercel.app/empresa/860005224" },
+    diagram: {
+      columns: [
+        { title: "Data", nodes: [
+          { id: "idx", label: "Company index", sub: "44,499 companies, rebuilt monthly", kind: "data" },
+          { id: "sup", label: "Supersociedades", sub: "filings, open data API", kind: "data" },
+        ] },
+        { title: "Retrieve", nodes: [
+          { id: "bm25", label: "BM25 search", sub: "names, typo tolerant", kind: "code" },
+          { id: "emb", label: "Sector embeddings", sub: "semantic ranking", kind: "ai" },
+        ] },
+        { title: "Fuse", nodes: [
+          { id: "rrf", label: "Rank fusion", sub: "RRF, city filters, NIT wins", kind: "code" },
+          { id: "gate", label: "Retrieval gate", sub: "1,025 queries, fails CI on drop", kind: "check" },
+        ] },
+        { title: "Facts", nodes: [
+          { id: "fin", label: "Ratios & signals", sub: "fixed thresholds, formula shown", kind: "code" },
+        ] },
+        { title: "Agent", nodes: [
+          { id: "agent", label: "Analyst agent", sub: "search, report, compare", kind: "ai" },
+          { id: "guard", label: "Two guardrails", sub: "numbers and filing ids must exist", kind: "check" },
+        ] },
+        { title: "Answer", nodes: [
+          { id: "ans", label: "Cited answer", sub: "every number with its filing", kind: "user" },
+          { id: "judge", label: "LLM judge", sub: "faithfulness, relevance, clarity", kind: "check" },
+        ] },
+      ],
+      edges: [
+        ["idx", "bm25"],
+        ["idx", "emb"],
+        ["bm25", "rrf"],
+        ["emb", "rrf"],
+        ["rrf", "gate", "measured by"],
+        ["sup", "fin", "filings"],
+        ["rrf", "agent", "candidates"],
+        ["fin", "agent", "facts"],
+        ["agent", "guard"],
+        ["guard", "ans"],
+        ["ans", "judge", "scored by"],
+      ],
+      note: "Ratios are code with visible formulas. The model writes, it never calculates.",
+    },
     form: "manifold",
   },
   {
@@ -179,7 +271,7 @@ export const projects: Project[] = [
       "A three.js skyline in the hero, one block of buildings per country, height is revenue.",
     ],
     evaluation:
-      "Every filing goes through a balance check before it enters the table: assets have to equal liabilities plus equity within 1%. All 244 pass. Getting there caught a unit bug in the Colombian revenue ranking (some rows were in pesos, not thousands) and two Chilean companies whose RUT just wasnt valid anymore. Peru uses an older industry code than Colombia, which put mining companies in the wrong sector until I added a second mapper. The agent tools have 100% test coverage and the parsers are tested against real files from each regulator.",
+      "Every filing goes through a balance check before it enters the table: assets have to equal liabilities plus equity within 1%. All 244 pass. Getting there caught a unit bug in the Colombian revenue ranking (some rows were in pesos, not thousands) and two Chilean companies whose RUT just wasnt valid anymore. Peru uses an older industry code than Colombia, which put mining companies in the wrong sector until I added a second mapper. The agent has its own eval too: 14 questions built from the dataset itself (rankings, lookups, head to head), so the right company and the right figure are exact. Each run scores the real agent on picking the right tool, landing on the right company, quoting the right number and keeping every number grounded, and CI blocks the change if any of those drops under its gate. The parsers are tested against real files from each regulator.",
     metrics: [
       { value: "244/244", label: "Balance sheets that add up" },
       { value: "3", label: "Regulators, three formats, one schema" },
@@ -198,7 +290,65 @@ export const projects: Project[] = [
       { label: "Code on GitHub", href: "https://github.com/Andres-GP/trifecta" },
     ],
     demo: { url: "https://trifecta-latam.vercel.app", embed: "https://trifecta-latam.vercel.app/" },
+    diagram: {
+      columns: [
+        { title: "Regulators", nodes: [
+          { id: "co", label: "Supersociedades", sub: "Colombia, Socrata JSON", kind: "data" },
+          { id: "cl", label: "CMF", sub: "Chile, XBRL in zips", kind: "data" },
+          { id: "pe", label: "SMV", sub: "Peru, SOAP service", kind: "data" },
+        ] },
+        { title: "Parse", nodes: [
+          { id: "parse", label: "Three parsers", sub: "one schema", kind: "code" },
+          { id: "fx", label: "FX rates", sub: "TRM, dólar observado, BCRP", kind: "data" },
+        ] },
+        { title: "Build", nodes: [
+          { id: "usd", label: "To dollars", sub: "average for flows, year end for balances", kind: "code" },
+          { id: "bal", label: "Balance check", sub: "assets = liabilities + equity, 244/244", kind: "check" },
+        ] },
+        { title: "Ship", nodes: [
+          { id: "json", label: "trifecta.json", sub: "200 KB in the build, no DB", kind: "data" },
+        ] },
+        { title: "Use", nodes: [
+          { id: "web", label: "Screener & pages", sub: "250 prerendered", kind: "user" },
+          { id: "agent", label: "Analyst agent", sub: "find, rank, compare + number guardrail", kind: "ai" },
+          { id: "eval", label: "Agent eval", sub: "14 questions, ground truth from data", kind: "check" },
+        ] },
+      ],
+      edges: [
+        ["co", "parse"],
+        ["cl", "parse"],
+        ["pe", "parse"],
+        ["parse", "usd"],
+        ["fx", "usd"],
+        ["usd", "bal"],
+        ["bal", "json", "passes"],
+        ["json", "web"],
+        ["json", "agent"],
+        ["agent", "eval", "gated by"],
+      ],
+      note: "Ratios use the original currency, so the exchange rate never touches them.",
+    },
     form: "lattice",
+  },
+];
+
+export type OpenSourceItem = { name: string; tagline: string; points: string[]; stack: string[]; links: { label: string; href: string }[] };
+
+/** Libraries other people (and agents) can install. */
+export const openSource: OpenSourceItem[] = [
+  {
+    name: "sancocho",
+    tagline: "Colombian financial open data, in one pot. A typed, tested Python library with an MCP server, so an AI agent can query it directly.",
+    points: [
+      "Supersociedades financial statements since 2015 and the official dollar rate (TRM), behind one clean API.",
+      "MCP server with five tools, so Claude or any agent can pull the data without me writing glue code.",
+      "100% test coverage on Python 3.11 to 3.14, mypy strict, and a weekly job that checks the real sources so format changes dont break anyone silently.",
+    ],
+    stack: ["Python", "MCP", "httpx", "pandas", "uv", "mypy"],
+    links: [
+      { label: "Code", href: "https://github.com/Andres-GP/sancocho" },
+      { label: "Docs", href: "https://andres-gp.github.io/sancocho/" },
+    ],
   },
 ];
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Project } from "@/content/site";
 import { Split } from "@/components/fx/split";
 import { Arrow } from "@/components/fx/arrow";
+import { ArchitectureDiagram } from "@/components/diagram";
 
 /** Case-study template: problem → approach → architecture → evaluation → results → lessons. */
 export function CaseStudy({ project: p, next }: { project: Project; next?: Project }) {
@@ -98,6 +99,11 @@ export function CaseStudy({ project: p, next }: { project: Project; next?: Proje
               <span className="tnum font-mono text-sm text-fg-3">{b.k}</span>
               <div>
                 <h2 className="text-[clamp(1.6rem,3vw,2.4rem)] font-semibold tracking-[-0.04em]">{b.title}</h2>
+                {b.k === "03" && p.diagram && (
+                  <div className="mt-6">
+                    <ArchitectureDiagram diagram={p.diagram} title={p.title} />
+                  </div>
+                )}
                 {b.body && <p className="lede mt-5 max-w-[68ch]">{b.body}</p>}
                 {b.list && (
                   <ul className="mt-5 max-w-[68ch] space-y-3">

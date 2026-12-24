@@ -1,6 +1,7 @@
 import { Hero } from "@/components/sections/hero";
 import { Marquee } from "@/components/sections/marquee";
 import { Work } from "@/components/sections/work";
+import { OpenSource } from "@/components/sections/open-source";
 import { Experience } from "@/components/sections/experience";
 import { Stack } from "@/components/sections/stack";
 import { Archive } from "@/components/sections/archive";
@@ -15,6 +16,7 @@ export default function Home() {
         <Hero />
         <Marquee />
         <Work />
+        <OpenSource />
         <Experience />
         <Stack />
         <Archive />
