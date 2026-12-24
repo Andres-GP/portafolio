@@ -100,7 +100,10 @@ export const projects: Project[] = [
       "Showing people the redacted text before sending it does more for trust than any privacy policy.",
     ],
     stack: ["TypeScript", "Next.js", "Gemini", "Structured output", "Tool calling", "three.js", "Vitest"],
-    links: [{ label: "Open the app", href: "https://gapless-co.vercel.app" }],
+    links: [
+      { label: "Open the app", href: "https://gapless-co.vercel.app" },
+      { label: "Code on GitHub", href: "https://github.com/Andres-GP/gapless" },
+    ],
     demo: { url: "https://gapless-co.vercel.app", embed: "https://gapless-co.vercel.app/?ejemplo" },
     form: "graph",
   },
@@ -146,6 +149,7 @@ export const projects: Project[] = [
     links: [
       { label: "Open the app", href: "https://duediligente.vercel.app" },
       { label: "Example: Bavaria", href: "https://duediligente.vercel.app/empresa/860005224" },
+      { label: "Code on GitHub", href: "https://github.com/Andres-GP/duediligente" },
     ],
     demo: { url: "https://duediligente.vercel.app", embed: "https://duediligente.vercel.app/empresa/860005224" },
     form: "manifold",
@@ -191,6 +195,7 @@ export const projects: Project[] = [
     links: [
       { label: "Open the app", href: "https://trifecta-latam.vercel.app" },
       { label: "Falabella in three countries", href: "https://trifecta-latam.vercel.app/comparar?ids=cl-90749000,co-900017447,pe-20100128056" },
+      { label: "Code on GitHub", href: "https://github.com/Andres-GP/trifecta" },
     ],
     demo: { url: "https://trifecta-latam.vercel.app", embed: "https://trifecta-latam.vercel.app/" },
     form: "lattice",
