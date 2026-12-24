@@ -11,7 +11,7 @@ export const profile = {
   roles: ["AI Engineer", "Senior Full-Stack Engineer"],
   headline: "I build AI systems that don't fall apart in prod.",
   intro:
-    "Hi, I'm Andrés. These days I mostly build LLM stuff end to end, agents that call tools, MCP servers, RAG over messy data, all running on Python/FastAPI with proper CI/CD. I come from quant research so I'm a bit obsessed with measuring things: if I can't put a number on it I don't really trust it.",
+    "Hi, I'm Andrés. These days I mostly build LLM stuff end to end, agents that call tools, MCP servers, RAG over messy data, on Python/FastAPI or TypeScript/Next.js, always with proper CI/CD. I come from quant research so I'm a bit obsessed with measuring things: if I can't put a number on it I don't really trust it.",
   location: "Bogotá, Colombia",
   timezone: "America/Bogota",
   tzLabel: "UTC−5, same hours as the US basically",
@@ -471,9 +471,9 @@ export const experience: Job[] = [
 ];
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "LLM systems", items: ["Claude API", "Gemini API", "OpenAI API", "Tool calling", "Multi-agent orchestration", "MCP servers", "RAG", "Hybrid search", "Structured outputs", "Pydantic"] },
-  { group: "Evaluation & ops", items: ["Offline evals", "LLM-as-a-judge", "Prompt engineering", "Prompt caching", "Cost & latency optimization", "Guardrails"] },
-  { group: "AI dev tools", items: ["Claude Code", "Codex", "Cursor", "Copilot", "AWS Bedrock Agents", "Bedrock Knowledge Bases"] },
+  { group: "LLM systems", items: ["Claude API", "Gemini API", "OpenAI API", "Tool calling", "Multi-agent orchestration", "MCP servers", "RAG", "Hybrid search", "Structured outputs", "Pydantic", "Zod", "AWS Bedrock Agents", "Bedrock Knowledge Bases"] },
+  { group: "Evaluation & ops", items: ["Offline evals", "LLM-as-a-judge", "Prompt engineering", "Prompt caching", "Cost & latency optimization", "Guardrails", "Langfuse", "OpenTelemetry"] },
+  { group: "AI dev tools", items: ["Claude Code", "Codex", "Cursor", "Copilot"] },
   { group: "Backend & languages", items: ["Python", "TypeScript", "FastAPI", "asyncio", "Node.js", "Express", "REST", "Pytest", "Jest"] },
   { group: "Data & ML", items: ["Pandas", "NumPy", "SciPy", "statsmodels", "scikit-learn", "Data pipelines", "Statistical validation"] },
   { group: "Cloud, data & front", items: ["AWS Lambda · ECS · EventBridge", "OCI", "Docker", "GitHub Actions", "PostgreSQL", "Supabase", "Redis", "React", "Next.js", "Electron"] },

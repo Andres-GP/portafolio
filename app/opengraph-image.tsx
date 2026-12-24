@@ -21,7 +21,7 @@ export default function OG() {
           <div style={{ fontSize: 44, marginTop: 24, color: "rgba(242,242,240,.75)", letterSpacing: -1 }}>I build AI systems that don’t fall apart in prod.</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "rgba(242,242,240,.5)" }}>
-          <span>Python · FastAPI · Claude · MCP · AWS · OCI</span>
+          <span>Python · TypeScript · Claude · MCP · AWS · OCI</span>
           <span>Bogotá · Remote</span>
         </div>
       </div>
