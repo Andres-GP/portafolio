@@ -95,6 +95,7 @@ export const projects: Project[] = [
       "Two API routes, both validated with Zod and rate limited per IP, with per-request traces (calls, tokens, latency, cost) shown in the UI.",
       "A three.js calendar in the hero, one instanced mesh, paused when off screen.",
       "Gitflow with release branches, CI on every push, previews on every PR, production on main. Runs at zero cost.",
+      "Traces go to my own Langfuse on Oracle Cloud free tier, but only counts and timings. The pension stuff never leaves, not even there.",
     ],
     evaluation:
       "Extraction is scored against synthetic records generated with known gaps, so the ground truth is exact. The first real run got 64% row recall and 4 of 10 documents failed silently, rate limits I wasnt catching. After adding retries and reporting failures in the eval itself it went to 100% precision and 100% recall, and the self-check passes on every document. The engine has its own unit tests with coverage gates.",
@@ -139,6 +140,7 @@ export const projects: Project[] = [
         { title: "You get", nodes: [
           { id: "out", label: "Findings", sub: "timeline, weeks at stake", kind: "user" },
           { id: "letter", label: "Claim letter", sub: "ready to file", kind: "user" },
+          { id: "lf", label: "Langfuse traces", sub: "timings only, self-hosted on OCI", kind: "data" },
         ] },
       ],
       edges: [
@@ -153,6 +155,7 @@ export const projects: Project[] = [
         ["agent", "guard"],
         ["guard", "out", "verified"],
         ["guard", "letter"],
+        ["guard", "lf"],
       ],
       note: "The model only reads and explains. Every number comes from the engine.",
     },
@@ -182,6 +185,7 @@ export const projects: Project[] = [
       "A monthly workflow rebuilds the index and opens a PR, so new data goes through the same retrieval gate as code.",
       "Fixed the source data on the way: accents stored as U+FFFD get repaired, and the money unit was checked against a known company.",
       "Every company as a point in a three.js galaxy grouped by sector, a search lights up the sectors it found.",
+      "Every question is a trace in my self-hosted Langfuse on Oracle Cloud: tool calls, tokens, latency and a grounded score. Sent after the response so it never slows anyone down.",
     ],
     evaluation:
       "The retrieval gate runs on every push: 1,000 queries generated from the real index (exact names, casual names, one typo, NIT, first two words) plus 25 sector queries. CI fails if recall drops. The first run only got 84.5% on exact names, which exposed three bugs: city names split on hyphens so LA-JAGUA became a filter for LA, names made only of stopwords, and no exact match boost. Answer evals run on demand against live filings, ground truth computed from the filing itself.",
@@ -227,6 +231,7 @@ export const projects: Project[] = [
         { title: "Answer", nodes: [
           { id: "ans", label: "Cited answer", sub: "every number with its filing", kind: "user" },
           { id: "judge", label: "LLM judge", sub: "faithfulness, relevance, clarity", kind: "check" },
+          { id: "lf", label: "Langfuse traces", sub: "every call and tool, self-hosted on OCI", kind: "data" },
         ] },
       ],
       edges: [
@@ -241,6 +246,7 @@ export const projects: Project[] = [
         ["agent", "guard"],
         ["guard", "ans"],
         ["ans", "judge", "scored by"],
+        ["guard", "lf", "spans"],
       ],
       note: "Ratios are code with visible formulas. The model writes, it never calculates.",
     },
@@ -269,6 +275,7 @@ export const projects: Project[] = [
       "A monthly GitHub Action rebuilds the data from the three regulators and opens a PR if anything changed.",
       "Chile was the fun one: every company writes its XBRL a bit different, prefixed or not, single or double quotes, two RUT schemes. The parser got tested against all of them.",
       "A three.js skyline in the hero, one block of buildings per country, height is revenue.",
+      "Analyst calls and every eval case land in my self-hosted Langfuse on Oracle Cloud, with the eval checks as scores. Its free and fail-open, if it goes down the app doesnt care.",
     ],
     evaluation:
       "Every filing goes through a balance check before it enters the table: assets have to equal liabilities plus equity within 1%. All 244 pass. Getting there caught a unit bug in the Colombian revenue ranking (some rows were in pesos, not thousands) and two Chilean companies whose RUT just wasnt valid anymore. Peru uses an older industry code than Colombia, which put mining companies in the wrong sector until I added a second mapper. The agent has its own eval too: 14 questions built from the dataset itself (rankings, lookups, head to head), so the right company and the right figure are exact. Each run scores the real agent on picking the right tool, landing on the right company, quoting the right number and keeping every number grounded, and CI blocks the change if any of those drops under its gate. The parsers are tested against real files from each regulator.",
@@ -312,6 +319,7 @@ export const projects: Project[] = [
           { id: "web", label: "Screener & pages", sub: "250 prerendered", kind: "user" },
           { id: "agent", label: "Analyst agent", sub: "find, rank, compare + number guardrail", kind: "ai" },
           { id: "eval", label: "Agent eval", sub: "14 questions, ground truth from data", kind: "check" },
+          { id: "lf", label: "Langfuse traces", sub: "calls and eval scores, self-hosted on OCI", kind: "data" },
         ] },
       ],
       edges: [
@@ -325,6 +333,7 @@ export const projects: Project[] = [
         ["json", "web"],
         ["json", "agent"],
         ["agent", "eval", "gated by"],
+        ["eval", "lf", "scores"],
       ],
       note: "Ratios use the original currency, so the exchange rate never touches them.",
     },
@@ -351,6 +360,17 @@ export const openSource: OpenSourceItem[] = [
       { label: "PyPI", href: "https://pypi.org/project/sancocho/" },
       { label: "Docs", href: "https://andres-gp.github.io/sancocho/" },
     ],
+  },
+  {
+    name: "faro",
+    tagline: "Self-hosted LLM observability for $0 a month. Langfuse on Oracle Cloud's free tier, so all my apps get real tracing without a vendor bill.",
+    points: [
+      "One Ampere machine provisioned with OpenTofu, Langfuse v4 squeezed into 12 GB with memory caps and a tuned ClickHouse, HTTPS by Caddy.",
+      "Deploys are a git merge: the server pulls main every 5 minutes, so CI never needs a key to my box.",
+      "CI boots the whole stack, sends a trace over OpenTelemetry and reads it back. The apps send theirs after the response, fail-open, so if it goes down nobody notices.",
+    ],
+    stack: ["OpenTofu", "OCI", "Langfuse", "OpenTelemetry", "Docker", "Caddy"],
+    links: [{ label: "Code", href: "https://github.com/Andres-GP/faro" }],
   },
 ];
 

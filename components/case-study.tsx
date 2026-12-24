@@ -95,7 +95,7 @@ export function CaseStudy({ project: p, next }: { project: Project; next?: Proje
         </aside>
         <div className="space-y-20">
           {blocks.map((b) => (
-            <section key={b.k} data-reveal className="grid gap-6 border-t border-line pt-8 md:grid-cols-[80px_minmax(0,1fr)]">
+            <section key={b.k} id={b.k === "03" ? "architecture" : undefined} data-reveal className="grid scroll-mt-28 gap-6 border-t border-line pt-8 md:grid-cols-[80px_minmax(0,1fr)]">
               <span className="tnum font-mono text-sm text-fg-3">{b.k}</span>
               <div>
                 <h2 className="text-[clamp(1.6rem,3vw,2.4rem)] font-semibold tracking-[-0.04em]">{b.title}</h2>

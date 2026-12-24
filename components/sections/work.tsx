@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { WorkCanvas } from "@/components/canvas/work-canvas";
 import { Scramble } from "@/components/fx/scramble";
 import { Arrow } from "@/components/fx/arrow";
+import { ArchitectureButton } from "@/components/architecture-dialog";
 import { caseStudyOutline, projects, type Project } from "@/content/site";
 import { clamp, cn } from "@/lib/utils";
 
@@ -191,6 +192,7 @@ function ProjectPanel({ project: p }: { project: Project }) {
                 Try it live <Arrow className="-rotate-45" />
               </a>
             )}
+            <ArchitectureButton project={p} />
           </div>
         ) : (
           <a href="#contact" className="btn btn-ghost" data-magnet>

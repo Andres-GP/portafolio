@@ -9,16 +9,17 @@ import type { Diagram, DiagramNode } from "@/content/site";
  * model is used, where plain code decides, and where something checks it.
  */
 
-const W = 1160;
+const W = 1240;
 const PAD_X = 20;
-const NODE_W = 152;
+const NODE_W = 146;
 const TOP = 76;
 /** Long edges travel along lanes above the nodes, one lane each. */
 const LANE = 56;
 const GAP_Y = 26;
 const LINE = 13;
 
-function wrap(text: string, max = 24): string[] {
+/** Mono at 10.5px is ~6.3px a character: 20 fit inside a node with its padding. */
+function wrap(text: string, max = 20): string[] {
   const out: string[] = [];
   let cur = "";
   for (const word of text.split(" ")) {
