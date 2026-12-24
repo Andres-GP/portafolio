@@ -182,9 +182,16 @@ function ProjectPanel({ project: p }: { project: Project }) {
 
       <div className="mt-7">
         {live ? (
-          <Link href={`/work/${p.slug}`} className="btn btn-solid" data-magnet>
-            Read how I built it <Arrow />
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link href={`/work/${p.slug}`} className="btn btn-solid" data-magnet>
+              Read how I built it <Arrow />
+            </Link>
+            {p.demo && (
+              <a href={p.demo.url} target="_blank" rel="noopener" className="btn btn-ghost" data-magnet>
+                Try it live <Arrow className="-rotate-45" />
+              </a>
+            )}
+          </div>
         ) : (
           <a href="#contact" className="btn btn-ghost" data-magnet>
             Want a demo? Ask me <Arrow />

@@ -54,29 +54,100 @@ export type Project = {
   lessons?: string[];
   stack: string[];
   links?: { label: string; href: string }[];
+  /** Live app, embedded on the case study so people can poke at it right there. */
+  demo?: { url: string; embed: string };
   /** 3D form the shared particle system takes while this project is in view. */
   form: "graph" | "manifold" | "lattice";
 };
 
 export const projects: Project[] = [
   {
-    slug: "project-01",
+    slug: "gapless",
     index: "01",
     domain: "Agents & orchestration",
-    title: "Writing this one up",
-    tagline: "Agents that take several steps, call tools, retry when stuff breaks and give back outputs you can check automatically.",
-    status: "soon",
-    stack: ["Python", "FastAPI", "Claude API", "MCP", "Pydantic"],
+    title: "Gapless",
+    tagline: "Colombian pension records have holes nobody warns you about. Drop the PDF and see every missing month, how many weeks it costs you, and a letter to claim them back.",
+    status: "live",
+    year: "2026",
+    role: "Solo, from design to deploy",
+    problem:
+      "In Colombia your pension depends on the weeks you contributed, and the record Colpensiones keeps often has months missing, from employers that paid late or never paid. Checking it means reading a long table full of codes and doing the math yourself, so most people just dont, and find out when they try to retire. The document also has your ID number, your salary and every employer you had, so sending it to some random server is not great either.",
+    approach: [
+      "A deterministic engine does all the math in the browser: gaps, short months, two jobs at once, weeks at stake. No model ever computes a number.",
+      "A plain table parser reads the PDF first and checks itself against the total weeks printed on the document. Only when that fails does it offer AI.",
+      "Before anything leaves the browser, ID numbers, names, emails, phones and salaries get swapped for tokens, and you see the exact text that would be sent.",
+      "Gemini extracts the rows with structured output and a self-check against the same total. Retries with backoff for the free tier rate limits.",
+      "A tool-calling assistant explains the findings and drafts the correction letter. A guardrail checks that every number it writes came from the engine, and retries once if not.",
+    ],
+    architecture: [
+      "Turborepo monorepo: core (pure TypeScript engine), ai (provider-agnostic LLM layer, redaction, agent), evals, and the Next.js app.",
+      "PDF parsed client side with pdf.js, including the password prompt (its the cedula). Strict CSP so the page can only talk to its own API.",
+      "Two API routes, both validated with Zod and rate limited per IP, with per-request traces (calls, tokens, latency, cost) shown in the UI.",
+      "A three.js calendar in the hero, one instanced mesh, paused when off screen.",
+      "Gitflow with release branches, CI on every push, previews on every PR, production on main. Runs at zero cost.",
+    ],
+    evaluation:
+      "Extraction is scored against synthetic records generated with known gaps, so the ground truth is exact. The first real run got 64% row recall and 4 of 10 documents failed silently, rate limits I wasnt catching. After adding retries and reporting failures in the eval itself it went to 100% precision and 100% recall, and the self-check passes on every document. The engine has its own unit tests with coverage gates.",
+    metrics: [
+      { value: "100%", label: "Rows recalled in the extraction eval" },
+      { value: "0", label: "Bytes of your PDF that leave the browser" },
+      { value: "$0", label: "To run it, per month" },
+      { value: "64→100", label: "Recall before and after fixing retries" },
+    ],
+    lessons: [
+      "The eval caught a failure the demo never showed. Without it I would of shipped a 64% reader thinking it worked.",
+      "Deterministic first, AI as the fallback, made the privacy story simple and the numbers trustworthy.",
+      "Showing people the redacted text before sending it does more for trust than any privacy policy.",
+    ],
+    stack: ["TypeScript", "Next.js", "Gemini", "Structured output", "Tool calling", "three.js", "Vitest"],
+    links: [{ label: "Open the app", href: "https://gapless-co.vercel.app" }],
+    demo: { url: "https://gapless-co.vercel.app", embed: "https://gapless-co.vercel.app/?ejemplo" },
     form: "graph",
   },
   {
-    slug: "project-02",
+    slug: "duediligente",
     index: "02",
     domain: "Retrieval & knowledge",
-    title: "Writing this one up",
-    tagline: "Search over real, messy data. Chunking, embeddings, hybrid search and answers that point back to the source.",
-    status: "soon",
-    stack: ["RAG", "Embeddings", "PostgreSQL", "Hybrid search", "AWS"],
+    title: "DueDiligente",
+    tagline: "A credit report on a Colombian company costs more than most small businesses want to pay. This one searches 44,499 companies and answers in plain Spanish, with every number cited to the official filing.",
+    status: "live",
+    year: "2026",
+    role: "Solo, from design to deploy",
+    problem:
+      "Before giving a client 90 days of credit or signing with a supplier, you want to know if they can pay. The data is public, Supersociedades publishes the financial statements of about 44,000 companies, but it comes as huge long-format tables with broken accents and amounts in thousands of pesos. In practice people pay per report or just trust their gut.",
+    approach: [
+      "Ratios, growth and risk signals are plain code with fixed thresholds and the formula visible. The model only writes, it never calculates.",
+      "Hybrid search: BM25 over name, sector and description, typo tolerant, fused with a semantic ranking over sector embeddings using reciprocal rank fusion. Cities in the query become filters, a NIT wins outright.",
+      "An agent with three tools (search, company report, compare) answers questions and keeps context for follow ups.",
+      "Two guardrails: every number in the answer must exist in a tool result, and every filing it cites must be real. If not it gets one retry, then the UI flags it.",
+      "An LLM judge scores answers for faithfulness to the evidence, answering the question and clarity.",
+    ],
+    architecture: [
+      "Turborepo monorepo: core (data client, filings, ratios, signals, search), ai (embeddings, agent, guardrails, judge), evals and the Next.js app.",
+      "Financial statements read live from the open data API, with an LRU cache that never caches failures. The company index is a 2.3 MB gzip built from the cover pages.",
+      "A monthly workflow rebuilds the index and opens a PR, so new data goes through the same retrieval gate as code.",
+      "Fixed the source data on the way: accents stored as U+FFFD get repaired, and the money unit was checked against a known company.",
+      "Every company as a point in a three.js galaxy grouped by sector, a search lights up the sectors it found.",
+    ],
+    evaluation:
+      "The retrieval gate runs on every push: 1,000 queries generated from the real index (exact names, casual names, one typo, NIT, first two words) plus 25 sector queries. CI fails if recall drops. The first run only got 84.5% on exact names, which exposed three bugs: city names split on hyphens so LA-JAGUA became a filter for LA, names made only of stopwords, and no exact match boost. Answer evals run on demand against live filings, ground truth computed from the filing itself.",
+    metrics: [
+      { value: "100%", label: "Recall@1 on exact names and NITs" },
+      { value: "95.5%", label: "Recall@5 with a typo" },
+      { value: "44,499", label: "Companies indexed" },
+      { value: "$0", label: "To run it, per month" },
+    ],
+    lessons: [
+      "The eval found three real bugs on day one that I never would have noticed clicking around.",
+      "Open government data is never clean. Half the work was making the numbers trustworthy before any AI touched them.",
+      "Citing the source for every number is what makes people actually believe an LLM answer.",
+    ],
+    stack: ["TypeScript", "Next.js", "Gemini", "Embeddings", "Hybrid search", "Agents", "LLM-as-a-judge"],
+    links: [
+      { label: "Open the app", href: "https://duediligente.vercel.app" },
+      { label: "Example: Bavaria", href: "https://duediligente.vercel.app/empresa/860005224" },
+    ],
+    demo: { url: "https://duediligente.vercel.app", embed: "https://duediligente.vercel.app/empresa/860005224" },
     form: "manifold",
   },
   {

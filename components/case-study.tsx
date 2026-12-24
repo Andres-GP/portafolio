@@ -43,6 +43,33 @@ export function CaseStudy({ project: p, next }: { project: Project; next?: Proje
         ) : null}
       </header>
 
+      {p.demo && (
+        <section className="shell pb-24" data-reveal aria-label={`${p.title}, live`}>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">Live, not a screenshot</p>
+              <h2 className="mt-3 text-[clamp(1.6rem,3vw,2.4rem)] font-semibold tracking-[-0.04em]">
+                Go ahead, <span className="hand">click around.</span>
+              </h2>
+            </div>
+            <a href={p.demo.url} target="_blank" rel="noopener" className="link-u inline-flex items-center gap-2 text-sm text-fg-2 hover:text-fg">
+              Open it full screen <Arrow className="-rotate-45" />
+            </a>
+          </div>
+          <div className="mt-8 overflow-hidden rounded-[20px] border border-line-2 bg-bg-2">
+            <div className="flex items-center gap-3 border-b border-line px-4 py-3">
+              <span aria-hidden className="flex gap-1.5">
+                <span className="size-2.5 rounded-full border border-line-2" />
+                <span className="size-2.5 rounded-full border border-line-2" />
+                <span className="size-2.5 rounded-full border border-line-2" />
+              </span>
+              <span className="truncate font-mono text-[11px] text-fg-3">{p.demo.embed.replace("https://", "")}</span>
+            </div>
+            <iframe src={p.demo.embed} title={`${p.title}, live app`} loading="lazy" className="block h-[72vh] min-h-[520px] w-full bg-white" />
+          </div>
+        </section>
+      )}
+
       <div className="shell grid gap-16 pb-32 lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className="lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow">Stack</p>
