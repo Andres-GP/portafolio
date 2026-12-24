@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArchitectureDiagram } from "@/components/diagram";
+import { AiList } from "@/components/case-study";
 import { Arrow } from "@/components/fx/arrow";
 import type { Project } from "@/content/site";
 
@@ -38,7 +39,7 @@ export function ArchitectureButton({ project: p }: { project: Project }) {
     <>
       <button type="button" onClick={() => setOpen(true)} className="btn btn-ghost" aria-haspopup="dialog" data-magnet>
         <DiagramGlyph />
-        See the architecture
+        Architecture & AI
       </button>
       <dialog
         ref={ref}
@@ -69,6 +70,14 @@ export function ArchitectureButton({ project: p }: { project: Project }) {
               <ArchitectureDiagram diagram={p.diagram} title={p.title} />
             </div>
             <p className="mt-2 text-xs text-fg-3 sm:hidden">Scroll sideways to see all of it.</p>
+            {p.aiEngineering?.length ? (
+              <section className="mt-8" aria-labelledby={`ai-${p.slug}`}>
+                <h4 id={`ai-${p.slug}`} className="eyebrow">
+                  The AI engineering in it
+                </h4>
+                <AiList items={p.aiEngineering} className="mt-4" />
+              </section>
+            ) : null}
             <div className="mt-6 flex flex-wrap gap-2">
               <Link href={`/work/${p.slug}#architecture`} className="btn btn-solid" onClick={() => setOpen(false)}>
                 Read the full write-up <Arrow />

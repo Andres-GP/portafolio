@@ -64,6 +64,8 @@ export type Project = {
   links?: { label: string; href: string }[];
   /** Live app, embedded on the case study so people can poke at it right there. */
   demo?: { url: string; embed: string };
+  /** Each AI engineering technique used, and what it does in this project. */
+  aiEngineering?: { what: string; how: string }[];
   /** Architecture diagram shown in the "How it's built" block. */
   diagram?: Diagram;
   /** 3D form the shared particle system takes while this project is in view. */
@@ -110,12 +112,22 @@ export const projects: Project[] = [
       "Deterministic first, AI as the fallback, made the privacy story simple and the numbers trustworthy.",
       "Showing people the redacted text before sending it does more for trust than any privacy policy.",
     ],
-    stack: ["TypeScript", "Next.js", "Gemini", "Structured output", "Tool calling", "three.js", "Vitest"],
+    stack: ["TypeScript", "Next.js", "Gemini", "Structured output", "Tool calling", "PII redaction", "Evals", "OpenTelemetry", "Langfuse", "three.js", "Vitest"],
     links: [
       { label: "Open the app", href: "https://gapless-co.vercel.app" },
       { label: "Code on GitHub", href: "https://github.com/Andres-GP/gapless" },
     ],
     demo: { url: "https://gapless-co.vercel.app", embed: "https://gapless-co.vercel.app/?ejemplo" },
+    aiEngineering: [
+      { what: "Provider-agnostic LLM layer", how: "Everything talks to one Llm interface with adapters for Gemini and any OpenAI-compatible API (Ollama, OpenRouter, vLLM). Swapping the model is config, not a rewrite. Runs on Gemini 3.5 Flash-Lite free tier." },
+      { what: "PII redaction", how: "IDs, names, emails, phones and salaries become tokens in the browser, you see the redacted text, and the server redacts again before the model call as defense in depth. Tokens get restored after." },
+      { what: "Structured output + self-correction", how: "Extraction returns JSON validated with Zod. If it is invalid, or the rows dont add up to the weeks printed on the PDF, the error goes back to the model and it tries again." },
+      { what: "Tool-calling agent", how: "The assistant answers through three tools on top of the deterministic engine (analyze the history, list the evidence to attach, draft the correction letter), so it explains numbers instead of making them." },
+      { what: "Grounding guardrail", how: "Every number in the answer has to appear in a tool result. If one doesnt, one retry with feedback, then the UI flags the answer." },
+      { what: "Retries with backoff", how: "Transient errors (429, 5xx, timeouts) get exponential backoff with jitter. This was the fix that took recall from 64% to 100%." },
+      { what: "Evals in CI", how: "Synthetic pension records with known gaps give exact ground truth. Row precision and recall plus the self-check, run as a GitHub Actions workflow with a report." },
+      { what: "Observability", how: "Every request is traced (calls, tokens, latency, cost) and shown in the UI, and exported over OpenTelemetry to my self-hosted Langfuse. Metadata only, no pension data." },
+    ],
     diagram: {
       columns: [
         { title: "Browser", nodes: [
@@ -200,13 +212,23 @@ export const projects: Project[] = [
       "Open government data is never clean. Half the work was making the numbers trustworthy before any AI touched them.",
       "Citing the source for every number is what makes people actually believe an LLM answer.",
     ],
-    stack: ["TypeScript", "Next.js", "Gemini", "Embeddings", "Hybrid search", "Agents", "LLM-as-a-judge"],
+    stack: ["TypeScript", "Next.js", "Gemini", "Embeddings", "BM25", "Hybrid search", "Agents", "LLM-as-a-judge", "Evals", "OpenTelemetry", "Langfuse"],
     links: [
       { label: "Open the app", href: "https://duediligente.vercel.app" },
       { label: "Example: Bavaria", href: "https://duediligente.vercel.app/empresa/860005224" },
       { label: "Code on GitHub", href: "https://github.com/Andres-GP/duediligente" },
     ],
     demo: { url: "https://duediligente.vercel.app", embed: "https://duediligente.vercel.app/empresa/860005224" },
+    aiEngineering: [
+      { what: "Hybrid retrieval (RAG)", how: "BM25 over names, sectors and descriptions, typo tolerant, fused with semantic ranking over gemini-embedding-001 sector embeddings using reciprocal rank fusion. City filters and exact NIT match on top." },
+      { what: "Retrieval eval as a CI gate", how: "1,025 queries generated from the real index (exact, casual, typo, NIT, sector). Recall@1 and @5 are measured on every push and the build fails if they drop." },
+      { what: "Tool-calling agent with memory", how: "Three tools (search, company report, compare) over live filings, and the conversation history so follow up questions work." },
+      { what: "Two guardrails", how: "Every number must exist in a tool result and every cited filing id must be real. One retry with feedback, then the UI flags it." },
+      { what: "LLM-as-a-judge", how: "A second model scores answers on faithfulness to the evidence, answering the question and clarity, against ground truth computed from the filing itself." },
+      { what: "Deterministic finance", how: "Ratios and risk signals are code with fixed thresholds and visible formulas. The model writes, it never calculates." },
+      { what: "Provider-agnostic, retries", how: "Same Llm interface and backoff as the others, so the agent runs on Gemini free tier or any OpenAI-compatible model." },
+      { what: "Observability", how: "Each question is traced (agent span, every model call, every tool call with arguments, grounded score) and exported over OpenTelemetry to my self-hosted Langfuse, after the response." },
+    ],
     diagram: {
       columns: [
         { title: "Data", nodes: [
@@ -290,13 +312,22 @@ export const projects: Project[] = [
       "Colombian listed companies report to a regulator with no open data, so they are not in. I put that on the page instead of hiding it.",
       "A boring check like assets = liabilities + equity found more bugs than any fancy test.",
     ],
-    stack: ["TypeScript", "Next.js", "XBRL", "SOAP", "Gemini", "Tool calling", "three.js"],
+    stack: ["TypeScript", "Next.js", "Gemini", "Tool calling", "Agent evals", "OpenTelemetry", "Langfuse", "XBRL", "SOAP", "three.js"],
     links: [
       { label: "Open the app", href: "https://trifecta-latam.vercel.app" },
       { label: "Falabella in three countries", href: "https://trifecta-latam.vercel.app/comparar?ids=cl-90749000,co-900017447,pe-20100128056" },
       { label: "Code on GitHub", href: "https://github.com/Andres-GP/trifecta" },
     ],
     demo: { url: "https://trifecta-latam.vercel.app", embed: "https://trifecta-latam.vercel.app/" },
+    aiEngineering: [
+      { what: "Tool-calling agent", how: "Three tools (find, rank, compare) over a typed dataset of 244 companies, answering in Spanish. The tools do the filtering and math." },
+      { what: "Grounding guardrail", how: "Every number in the answer is checked against what the tools returned. One retry with feedback, then the UI flags it." },
+      { what: "Agent eval with ground truth", how: "14 questions built from the dataset itself, so the right company and figure are exact and move with the data. Scored on right tool, right company, right figure and grounded." },
+      { what: "Eval gates in CI", how: "Runs on every PR that touches the agent, the eval or the data, and blocks it if a metric drops under its gate. First real run: 14 of 14 on all four." },
+      { what: "Eval traces with scores", how: "Each eval case becomes a public trace in my self-hosted Langfuse with its four checks as scores, grouped per run, so a regression can be opened and read." },
+      { what: "Clean data before AI", how: "A balance check (assets = liabilities + equity) on every filing before it enters the table. The agent can only be as right as the data." },
+      { what: "Provider-agnostic, retries, tracing", how: "Same Llm interface, backoff and OpenTelemetry export as the other two, with prompts and replies captured since the data is public." },
+    ],
     diagram: {
       columns: [
         { title: "Regulators", nodes: [

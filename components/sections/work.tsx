@@ -174,11 +174,12 @@ function ProjectPanel({ project: p }: { project: Project }) {
       )}
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        {p.stack.map((s) => (
+        {p.stack.slice(0, 7).map((s) => (
           <span key={s} className="chip">
             {s}
           </span>
         ))}
+        {p.stack.length > 7 && <span className="chip text-fg-3">+{p.stack.length - 7}</span>}
       </div>
 
       <div className="mt-7">

@@ -6,13 +6,18 @@ import { ArchitectureDiagram } from "@/components/diagram";
 
 /** Case-study template: problem → approach → architecture → evaluation → results → lessons. */
 export function CaseStudy({ project: p, next }: { project: Project; next?: Project }) {
-  const blocks: { k: string; title: string; body?: string; list?: string[] }[] = [
-    { k: "01", title: "The problem", body: p.problem },
-    { k: "02", title: "How I went about it", list: p.approach },
-    { k: "03", title: "How it’s built", list: p.architecture },
-    { k: "04", title: "How I tested it", body: p.evaluation },
-    { k: "05", title: "What broke, what I learned", list: p.lessons },
-  ].filter((b) => b.body || b.list?.length);
+  const blocks = (
+    [
+      { id: "problem", title: "The problem", body: p.problem },
+      { id: "approach", title: "How I went about it", list: p.approach },
+      { id: "ai", title: "The AI engineering, piece by piece", ai: p.aiEngineering },
+      { id: "architecture", title: "How it’s built", list: p.architecture },
+      { id: "testing", title: "How I tested it", body: p.evaluation },
+      { id: "lessons", title: "What broke, what I learned", list: p.lessons },
+    ] as { id: string; title: string; body?: string; list?: string[]; ai?: Project["aiEngineering"] }[]
+  )
+    .filter((b) => b.body || b.list?.length || b.ai?.length)
+    .map((b, i) => ({ ...b, k: String(i + 1).padStart(2, "0") }));
 
   return (
     <article>
@@ -95,11 +100,12 @@ export function CaseStudy({ project: p, next }: { project: Project; next?: Proje
         </aside>
         <div className="space-y-20">
           {blocks.map((b) => (
-            <section key={b.k} id={b.k === "03" ? "architecture" : undefined} data-reveal className="grid scroll-mt-28 gap-6 border-t border-line pt-8 md:grid-cols-[80px_minmax(0,1fr)]">
+            <section key={b.id} id={b.id} data-reveal className="grid scroll-mt-28 gap-6 border-t border-line pt-8 md:grid-cols-[80px_minmax(0,1fr)]">
               <span className="tnum font-mono text-sm text-fg-3">{b.k}</span>
               <div>
                 <h2 className="text-[clamp(1.6rem,3vw,2.4rem)] font-semibold tracking-[-0.04em]">{b.title}</h2>
-                {b.k === "03" && p.diagram && (
+                {b.ai && <AiList items={b.ai} className="mt-6" />}
+                {b.id === "architecture" && p.diagram && (
                   <div className="mt-6">
                     <ArchitectureDiagram diagram={p.diagram} title={p.title} />
                   </div>
@@ -136,5 +142,19 @@ export function CaseStudy({ project: p, next }: { project: Project; next?: Proje
         </Link>
       )}
     </article>
+  );
+}
+
+/** Technique on the left, what it does in this project on the right. */
+export function AiList({ items, className }: { items: NonNullable<Project["aiEngineering"]>; className?: string }) {
+  return (
+    <dl className={`grid gap-px overflow-hidden rounded-[18px] border border-line bg-line sm:grid-cols-2 ${className ?? ""}`}>
+      {items.map((it) => (
+        <div key={it.what} className="bg-bg p-5">
+          <dt className="text-[15px] font-semibold tracking-[-0.02em]">{it.what}</dt>
+          <dd className="mt-2 text-[14.5px] leading-relaxed text-fg-2">{it.how}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
