@@ -332,7 +332,7 @@ export const projects: Project[] = [
   },
 ];
 
-export type OpenSourceItem = { name: string; tagline: string; points: string[]; stack: string[]; links: { label: string; href: string }[] };
+export type OpenSourceItem = { name: string; tagline: string; install?: string; points: string[]; stack: string[]; links: { label: string; href: string }[] };
 
 /** Libraries other people (and agents) can install. */
 export const openSource: OpenSourceItem[] = [
@@ -344,9 +344,11 @@ export const openSource: OpenSourceItem[] = [
       "MCP server with five tools, so Claude or any agent can pull the data without me writing glue code.",
       "100% test coverage on Python 3.11 to 3.14, mypy strict, and a weekly job that checks the real sources so format changes dont break anyone silently.",
     ],
+    install: "pip install sancocho",
     stack: ["Python", "MCP", "httpx", "pandas", "uv", "mypy"],
     links: [
       { label: "Code", href: "https://github.com/Andres-GP/sancocho" },
+      { label: "PyPI", href: "https://pypi.org/project/sancocho/" },
       { label: "Docs", href: "https://andres-gp.github.io/sancocho/" },
     ],
   },

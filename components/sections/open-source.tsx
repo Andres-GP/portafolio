@@ -17,6 +17,12 @@ export function OpenSource() {
             <div>
               <h3 className="font-mono text-[clamp(1.6rem,3vw,2.2rem)] tracking-[-0.03em]">{o.name}</h3>
               <p className="lede mt-4 max-w-[48ch]">{o.tagline}</p>
+              {o.install && (
+                <p className="mt-6 inline-flex items-center gap-3 rounded-xl border border-line-2 bg-bg-2 px-4 py-2.5 font-mono text-sm">
+                  <span aria-hidden className="text-fg-3">$</span>
+                  {o.install}
+                </p>
+              )}
               <div className="mt-6 flex flex-wrap gap-2">
                 {o.stack.map((s) => (
                   <span key={s} className="chip">
