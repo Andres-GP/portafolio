@@ -4,6 +4,15 @@ updates:
     directory: '/'
     schedule:
       interval: 'weekly'
+    groups:
+      npm:
+        patterns: ['*']
+    ignore:
+      # Node types follow the Node 22 runtime; TypeScript majors are upgraded by hand.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
