@@ -504,6 +504,7 @@ export const certifications = [
   { title: "OCI Architect Associate", org: "Oracle", year: "2026", group: "Cloud & data" },
   { title: "AWS Serverless Demonstrated", org: "Amazon Web Services", year: "2026", group: "Cloud & data" },
   { title: "Data Engineering, Big Data & ML on GCP", org: "Google Cloud", year: "2026", group: "Cloud & data" },
+  { title: "Data Engineering Professional Certificate", org: "IBM", year: "2026", group: "Cloud & data" },
   { title: "Machine Learning for Trading", org: "Google & NYIF", year: "2026", group: "Cloud & data" },
 ];
 
