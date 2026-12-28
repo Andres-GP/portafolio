@@ -89,6 +89,8 @@ export const projects: Project[] = [
       "A plain table parser reads the PDF first and checks itself against the total weeks printed on the document. Only when that fails does it offer AI.",
       "Before anything leaves the browser, ID numbers, names, emails, phones and salaries get swapped for tokens, and you see the exact text that would be sent.",
       "Gemini extracts the rows with structured output and a self-check against the same total. Retries with backoff for the free tier rate limits.",
+      "It reads the real Colpensiones report too, wrapped names and all, and says why a month didnt count: the employer owes it, the payment covered another month, the money is in another fund.",
+      "Then the part people actually need: a letter that asks for something different per cause, the date they have to answer by in Colombian working days, and a tutela if they dont.",
       "A tool-calling assistant explains the findings and drafts the correction letter. A guardrail checks that every number it writes came from the engine, and retries once if not.",
     ],
     architecture: [
@@ -110,6 +112,7 @@ export const projects: Project[] = [
     lessons: [
       "The eval caught a failure the demo never showed. Without it I would of shipped a 64% reader thinking it worked.",
       "Deterministic first, AI as the fallback, made the privacy story simple and the numbers trustworthy.",
+      "The first comment I got on Reddit was basically that a free AI chat already does this. Fair. So I went after what a chat cant do for you, reading the official report without a model, the deadlines and the legal steps after the letter.",
       "Showing people the redacted text before sending it does more for trust than any privacy policy.",
     ],
     stack: ["TypeScript", "Next.js", "Gemini", "Structured output", "Tool calling", "PII redaction", "Evals", "OpenTelemetry", "Langfuse", "three.js", "Vitest"],
@@ -186,6 +189,8 @@ export const projects: Project[] = [
       "Before giving a client 90 days of credit or signing with a supplier, you want to know if they can pay. The data is public, Supersociedades publishes the financial statements of about 44,000 companies, but it comes as huge long-format tables with broken accents and amounts in thousands of pesos. In practice people pay per report or just trust their gut.",
     approach: [
       "Ratios, growth and risk signals are plain code with fixed thresholds and the formula visible. The model only writes, it never calculates.",
+      "A risk model says how many companies with similar figures ended up in insolvency within two years, and what pushes the number up or down. Open insolvency cases come from the official monthly list and show first.",
+      "You can paste up to 50 clients at once and see what changed since last time. The list is saved in your browser, not on my side.",
       "Hybrid search: BM25 over name, sector and description, typo tolerant, fused with a semantic ranking over sector embeddings using reciprocal rank fusion. Cities in the query become filters, a NIT wins outright.",
       "An agent with three tools (search, company report, compare) answers questions and keeps context for follow ups.",
       "Two guardrails: every number in the answer must exist in a tool result, and every filing it cites must be real. If not it gets one retry, then the UI flags it.",
@@ -200,10 +205,10 @@ export const projects: Project[] = [
       "Every question is a trace in my self-hosted Langfuse on Oracle Cloud: tool calls, tokens, latency and a grounded score. Sent after the response so it never slows anyone down.",
     ],
     evaluation:
-      "The retrieval gate runs on every push: 1,000 queries generated from the real index (exact names, casual names, one typo, NIT, first two words) plus 25 sector queries. CI fails if recall drops. The first run only got 84.5% on exact names, which exposed three bugs: city names split on hyphens so LA-JAGUA became a filter for LA, names made only of stopwords, and no exact match boost. Answer evals run on demand against live filings, ground truth computed from the filing itself.",
+      "The retrieval gate runs on every push: 1,000 queries generated from the real index (exact names, casual names, one typo, NIT, first two words) plus 25 sector queries. CI fails if recall drops. The first run only got 84.5% on exact names, which exposed three bugs: city names split on hyphens so LA-JAGUA became a filter for LA, names made only of stopwords, and no exact match boost. Answer evals run on demand against live filings, ground truth computed from the filing itself. The risk model was tested on three years it had never seen, with 1,328 real insolvencies: AUC 0.84 against 0.75 for Altman's Z, the classic formula. The riskiest 10% of companies holds 51% of the cases.",
     metrics: [
       { value: "100%", label: "Recall@1 on exact names and NITs" },
-      { value: "95.5%", label: "Recall@5 with a typo" },
+      { value: "0.84", label: "Risk model AUC on unseen years, Altman's Z gets 0.75" },
       { value: "44,499", label: "Companies indexed" },
       { value: "$0", label: "To run it, per month" },
     ],
@@ -212,9 +217,10 @@ export const projects: Project[] = [
       "Open government data is never clean. Half the work was making the numbers trustworthy before any AI touched them.",
       "Citing the source for every number is what makes people actually believe an LLM answer.",
     ],
-    stack: ["TypeScript", "Next.js", "Gemini", "Embeddings", "BM25", "Hybrid search", "Agents", "LLM-as-a-judge", "Evals", "OpenTelemetry", "Langfuse"],
+    stack: ["TypeScript", "Next.js", "Gemini", "Embeddings", "BM25", "Hybrid search", "Agents", "LLM-as-a-judge", "Risk model", "Evals", "OpenTelemetry", "Langfuse"],
     links: [
       { label: "Open the app", href: "https://duediligente.vercel.app" },
+      { label: "How the risk model works", href: "https://duediligente.vercel.app/metodo" },
       { label: "Example: Bavaria", href: "https://duediligente.vercel.app/empresa/860005224" },
       { label: "Code on GitHub", href: "https://github.com/Andres-GP/duediligente" },
     ],
@@ -225,6 +231,7 @@ export const projects: Project[] = [
       { what: "Tool-calling agent with memory", how: "Three tools (search, company report, compare) over live filings, and the conversation history so follow up questions work." },
       { what: "Two guardrails", how: "Every number must exist in a tool result and every cited filing id must be real. One retry with feedback, then the UI flags it." },
       { what: "LLM-as-a-judge", how: "A second model scores answers on faithfulness to the evidence, answering the question and clarity, against ground truth computed from the filing itself." },
+      { what: "Insolvency risk model", how: "Trained on public filings joined with the official insolvency lists, always tested on later years than it learned from. Every score comes with what raises it and what lowers it. The app is open source, the training code, the weights and the labelled data are not." },
       { what: "Deterministic finance", how: "Ratios and risk signals are code with fixed thresholds and visible formulas. The model writes, it never calculates." },
       { what: "Provider-agnostic, retries", how: "Same Llm interface and backoff as the others, so the agent runs on Gemini free tier or any OpenAI-compatible model." },
       { what: "Observability", how: "Each question is traced (agent span, every model call, every tool call with arguments, grounded score) and exported over OpenTelemetry to my self-hosted Langfuse, after the response." },
@@ -289,7 +296,9 @@ export const projects: Project[] = [
       "One schema for the three regulators. A parser per source: Socrata queries for Supersociedades, XBRL contexts for the CMF, the SMV SOAP service for Peru.",
       "Everything goes to dollars with one rule: income and profit at the average rate of the year, assets and debt at the year end rate. Same thing IFRS does when it consolidates a foreign subsidiary.",
       "Ratios are computed from the original currency, so they dont depend on the exchange rate at all.",
-      "An agent with three tools (find, rank, compare) answers questions in Spanish over the same table. A guardrail checks every number in its answer against what the tools returned, retries once, then flags it.",
+      "Seven years of history per company, with growth in dollars split into real growth, inflation and exchange rate. Of 115 companies that grew in dollars, 23 actually sell less.",
+      "Six yes or no questions per company, tested on the past: when a company got 0 out of 6, 66% of the time it lost money the next year. With 6 out of 6, 2%.",
+      "An agent with five tools (find, rank, compare, history, real growth) answers questions in Spanish over the same table. A guardrail checks every number in its answer against what the tools returned, retries once, then flags it.",
     ],
     architecture: [
       "Turborepo monorepo: data (schema, parsers, FX, ratios), ai (provider-agnostic LLM layer, tracing, the agent) and the Next.js app.",
@@ -300,11 +309,11 @@ export const projects: Project[] = [
       "Analyst calls and every eval case land in my self-hosted Langfuse on Oracle Cloud, with the eval checks as scores. Its free and fail-open, if it goes down the app doesnt care.",
     ],
     evaluation:
-      "Every filing goes through a balance check before it enters the table: assets have to equal liabilities plus equity within 1%. All 244 pass. Getting there caught a unit bug in the Colombian revenue ranking (some rows were in pesos, not thousands) and two Chilean companies whose RUT just wasnt valid anymore. Peru uses an older industry code than Colombia, which put mining companies in the wrong sector until I added a second mapper. The agent has its own eval too: 14 questions built from the dataset itself (rankings, lookups, head to head), so the right company and the right figure are exact. Each run scores the real agent on picking the right tool, landing on the right company, quoting the right number and keeping every number grounded, and CI blocks the change if any of those drops under its gate. First real run on the Gemini free tier: 14 out of 14 on all four, which honestly surprised me. The parsers are tested against real files from each regulator.",
+      "Every filing goes through a balance check before it enters the table: assets have to equal liabilities plus equity within 1%. All 244 pass. Getting there caught a unit bug in the Colombian revenue ranking (some rows were in pesos, not thousands) and two Chilean companies whose RUT just wasnt valid anymore. Peru uses an older industry code than Colombia, which put mining companies in the wrong sector until I added a second mapper. The agent has its own eval too: 16 questions built from the dataset itself (rankings, lookups, growth, head to head), so the right company and the right figure are exact. Each run scores the real agent on picking the right tool, landing on the right company, quoting the right number and keeping every number grounded, and CI blocks the change if any of those drops under its gate. Latest run on the Gemini free tier: 16 out of 16 on all four. The six questions were checked on 998 past cases, but only with companies that still report today, so the real loss rates are probably a bit higher. The parsers are tested against real files from each regulator.",
     metrics: [
       { value: "244/244", label: "Balance sheets that add up" },
       { value: "3", label: "Regulators, three formats, one schema" },
-      { value: "250", label: "Pages prerendered, no database" },
+      { value: "998", label: "Past cases behind the six questions" },
       { value: "$0", label: "To run it, per month" },
     ],
     lessons: [
@@ -315,15 +324,16 @@ export const projects: Project[] = [
     stack: ["TypeScript", "Next.js", "Gemini", "Tool calling", "Agent evals", "OpenTelemetry", "Langfuse", "XBRL", "SOAP", "three.js"],
     links: [
       { label: "Open the app", href: "https://trifecta-latam.vercel.app" },
+      { label: "Who really grew", href: "https://trifecta-latam.vercel.app/crecimiento" },
       { label: "Falabella in three countries", href: "https://trifecta-latam.vercel.app/comparar?ids=cl-90749000,co-900017447,pe-20100128056" },
       { label: "Code on GitHub", href: "https://github.com/Andres-GP/trifecta" },
     ],
     demo: { url: "https://trifecta-latam.vercel.app", embed: "https://trifecta-latam.vercel.app/" },
     aiEngineering: [
-      { what: "Tool-calling agent", how: "Three tools (find, rank, compare) over a typed dataset of 244 companies, answering in Spanish. The tools do the filtering and math." },
+      { what: "Tool-calling agent", how: "Five tools (find, rank, compare, history, real growth) over a typed dataset of 244 companies, answering in Spanish. The tools do the filtering and math." },
       { what: "Grounding guardrail", how: "Every number in the answer is checked against what the tools returned. One retry with feedback, then the UI flags it." },
-      { what: "Agent eval with ground truth", how: "14 questions built from the dataset itself, so the right company and figure are exact and move with the data. Scored on right tool, right company, right figure and grounded." },
-      { what: "Eval gates in CI", how: "Runs on every PR that touches the agent, the eval or the data, and blocks it if a metric drops under its gate. First real run: 14 of 14 on all four." },
+      { what: "Agent eval with ground truth", how: "16 questions built from the dataset itself, so the right company and figure are exact and move with the data. Scored on right tool, right company, right figure and grounded." },
+      { what: "Eval gates in CI", how: "Runs on every PR that touches the agent, the eval or the data, and blocks it if a metric drops under its gate. Latest run: 16 of 16 on all four." },
       { what: "Eval traces with scores", how: "Each eval case becomes a public trace in my self-hosted Langfuse with its four checks as scores, grouped per run, so a regression can be opened and read." },
       { what: "Clean data before AI", how: "A balance check (assets = liabilities + equity) on every filing before it enters the table. The agent can only be as right as the data." },
       { what: "Provider-agnostic, retries, tracing", how: "Same Llm interface, backoff and OpenTelemetry export as the other two, with prompts and replies captured since the data is public." },
@@ -348,8 +358,8 @@ export const projects: Project[] = [
         ] },
         { title: "Use", nodes: [
           { id: "web", label: "Screener & pages", sub: "250 prerendered", kind: "user" },
-          { id: "agent", label: "Analyst agent", sub: "find, rank, compare + number guardrail", kind: "ai" },
-          { id: "eval", label: "Agent eval", sub: "14 questions, ground truth from data", kind: "check" },
+          { id: "agent", label: "Analyst agent", sub: "five tools + number guardrail", kind: "ai" },
+          { id: "eval", label: "Agent eval", sub: "16 questions, ground truth from data", kind: "check" },
           { id: "lf", label: "Langfuse traces", sub: "calls and eval scores, self-hosted on OCI", kind: "data" },
         ] },
       ],
@@ -380,8 +390,9 @@ export const openSource: OpenSourceItem[] = [
     name: "sancocho",
     tagline: "Colombian financial open data, in one pot. A typed, tested Python library with an MCP server, so an AI agent can query it directly.",
     points: [
-      "Supersociedades financial statements since 2015 and the official dollar rate (TRM), behind one clean API.",
-      "MCP server with five tools, so Claude or any agent can pull the data without me writing glue code.",
+      "Supersociedades financial statements since 2015, insolvency cases, central bank series and the official dollar rate (TRM), behind one clean API.",
+      "Ratios that know when a filing covers six months and not twelve, so nobody compares half a year with a full one.",
+      "MCP server with nine tools, so Claude or any agent can pull the data without me writing glue code.",
       "100% test coverage on Python 3.11 to 3.14, mypy strict, and a weekly job that checks the real sources so format changes dont break anyone silently.",
     ],
     install: "pip install sancocho",

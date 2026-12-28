@@ -76,7 +76,7 @@ export function CaseStudy({ project: p, next }: { project: Project; next?: Proje
         </section>
       )}
 
-      <div className="shell grid gap-16 pb-32 lg:grid-cols-[260px_minmax(0,1fr)]">
+      <div className="shell grid gap-16 pb-32 grid-cols-[minmax(0,1fr)] lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className="lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow">Stack</p>
           <ul className="mt-4 flex flex-wrap gap-2">
@@ -100,7 +100,7 @@ export function CaseStudy({ project: p, next }: { project: Project; next?: Proje
         </aside>
         <div className="space-y-20">
           {blocks.map((b) => (
-            <section key={b.id} id={b.id} data-reveal className="grid scroll-mt-28 gap-6 border-t border-line pt-8 md:grid-cols-[80px_minmax(0,1fr)]">
+            <section key={b.id} id={b.id} data-reveal className="grid scroll-mt-28 gap-6 border-t border-line pt-8 grid-cols-[minmax(0,1fr)] md:grid-cols-[80px_minmax(0,1fr)]">
               <span className="tnum font-mono text-sm text-fg-3">{b.k}</span>
               <div>
                 <h2 className="text-[clamp(1.6rem,3vw,2.4rem)] font-semibold tracking-[-0.04em]">{b.title}</h2>
