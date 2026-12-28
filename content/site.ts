@@ -392,7 +392,7 @@ export const openSource: OpenSourceItem[] = [
     points: [
       "Supersociedades financial statements since 2015, insolvency cases, central bank series and the official dollar rate (TRM), behind one clean API.",
       "Ratios that know when a filing covers six months and not twelve, so nobody compares half a year with a full one.",
-      "MCP server with nine tools, so Claude or any agent can pull the data without me writing glue code.",
+      "MCP server with ten tools, so Claude or any agent can pull the data without me writing glue code.",
       "100% test coverage on Python 3.11 to 3.14, mypy strict, and a weekly job that checks the real sources so format changes dont break anyone silently.",
     ],
     install: "pip install sancocho",
